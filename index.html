@@ -390,6 +390,7 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .cs-head h1{font-size:var(--fs-display);margin-top:12px}
 .cs-head .tagline{font-family:var(--f-body);font-size:var(--fs-lead);color:var(--text);margin-top:8px;max-width:52ch;line-height:1.45}
 .tldr{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 20px;border-radius:14px;background:var(--wash);border:1px solid var(--edge);font-size:var(--fs-body);line-height:1.55}
+.tldr.plain{padding:0;background:none;border:0;border-radius:0}
 .tldr b{font-size:var(--fs-xs);letter-spacing:.14em;color:var(--text);padding-top:.25em}
 .cs-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .cs-meta dt{font-family:var(--f-display);font-size:var(--fs-small);color:var(--orange-text);font-weight:500;margin-bottom:4px}
@@ -1103,7 +1104,7 @@ td.k{font-weight:600}
     <div class="tags"><span class="tag">Behavioural Design</span><span class="tag">Research</span><span class="tag">AI Prototyping</span></div>
     <h1>Second Thought</h1>
     <p class="tagline">Making AI the second step in a student's thinking.</p>
-    <div class="tldr"><b>TL;DR</b><p>Students often reach for AI the moment they get stuck, then regret it because the work doesn't feel like theirs. After interviewing 12 students, we found that deadline pressure and peers' habits drive this. We built two interventions that ask questions instead of giving answers: an AI skill for solo work and a FigJam plugin for groups. Across two rounds of testing, users reported deeper thinking and a stronger sense of ownership.</p></div>
+    <div class="tldr plain"><b>TL;DR</b><p>Students reach for AI the moment they're stuck, then feel the work isn't theirs. We built an AI skill and a FigJam plugin that ask questions first, and testers reported deeper thinking and a stronger sense of ownership.</p></div>
     <dl class="cs-meta">
       <div><dt>Role</dt><dd>Primary research<br>Workflow of both interventions<br>Usability testing</dd></div>
       <div><dt>Timeline</dt><dd>8 weeks</dd></div>
