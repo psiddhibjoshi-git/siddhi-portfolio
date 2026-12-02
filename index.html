@@ -506,7 +506,15 @@ td.k{font-weight:600}
 .st-hero{margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);align-items:center;gap:clamp(20px,3vw,40px);overflow:hidden}
 .st-hero > img{width:100%;max-width:600px;height:auto;display:block;justify-self:center}
 .st-chat{display:flex;flex-direction:column;height:clamp(320px,30vw,380px);border-radius:20px;background:color-mix(in srgb,var(--paper) 55%,transparent);border:1px solid var(--edge);overflow:hidden}
-.st-chat > span{padding:10px 16px;border-bottom:1px solid var(--edge);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--text-muted)}
+.st-tabs{display:flex;border-bottom:1px solid var(--edge)}
+.st-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:11px 12px;font-family:var(--f-display);font-size:var(--fs-xs);font-weight:500;color:var(--text-muted);cursor:pointer;transition:color .2s,border-color .2s}
+.st-tabs button:hover{color:var(--text)}
+.st-tabs button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent)}
+.st-msg.me b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--text-faint);font-weight:500;margin-bottom:2px}
+.st-sys{align-self:center;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--text-muted);animation:stIn .4s both}
+.st-sticky{align-self:center;max-width:82%;padding:12px 14px;border-radius:4px;background:var(--orange-tint);border:1px solid var(--orange);font-size:var(--fs-small);line-height:1.45;color:var(--text);box-shadow:0 12px 20px -14px var(--shadow);transform:rotate(-1.5deg);animation:stSticky .55s cubic-bezier(.3,1.5,.5,1) both}
+.st-sticky b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500;margin-bottom:4px}
+@keyframes stSticky{from{opacity:0;transform:rotate(-8deg) scale(.85)}to{opacity:1;transform:rotate(-1.5deg)}}
 .st-log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;overflow:hidden;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 48px);mask-image:linear-gradient(transparent,#000 48px)}
 .st-log.out{opacity:0}
 .st-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:var(--fs-small);line-height:1.45;animation:stIn .45s cubic-bezier(.2,.8,.2,1) both}
@@ -1135,7 +1143,7 @@ td.k{font-weight:600}
   <div class="wrap"><figure class="st-hero">
     <img src="img/st-laptop.webp" width="900" height="541" alt="Line illustration of a student lying on her stomach, typing on a laptop">
     <div class="st-chat" aria-label="Example conversation with the Second Thought skill">
-      <span>claude · assignment help skill</span>
+      <div class="st-tabs" id="stTabs" role="tablist" aria-label="Choose an intervention"><button type="button" role="tab" aria-selected="true">Solo · AI skill</button><button type="button" role="tab" aria-selected="false">Group · FigJam plugin</button></div>
       <div class="st-log" id="stLog">
         <p class="st-msg me">Heyy can you give me some ideas for this?</p>
         <p class="st-msg ai"><b>Second Thought</b>I get that you want this done quickly, but let's spend two minutes on your thinking first.</p>
@@ -1547,31 +1555,57 @@ route();
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(upd,60)); upd();
 })();
 
-// second thought hero: a looping chat that tells the project in four beats
+// second thought hero: a looping chat that tells the project, skill first, then the plugin
 (function(){
-  const log=document.getElementById('stLog'), steps=document.getElementById('stSteps');
-  if(!log||!steps||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const log=document.getElementById('stLog'), steps=document.getElementById('stSteps'), tabs=[...document.querySelectorAll('#stTabs button')];
+  if(!log||!steps) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const li=[...steps.children];
-  let run=0, visible=false;
+  const LABELS=[['Stuck, she asks AI','The skill steps in','A quick first attempt','The idea stays hers'],
+                ['The group gets stuck','Everyone checks in','Questions, not answers','A direction, together']];
+  const ST='<b>Second Thought</b>';
+  const STATIC=[log.innerHTML,
+    '<p class="st-sys">Maya turned on Second Thought in FigJam</p>'+
+    '<p class="st-msg ai">'+ST+'Two of you are stuck on the nav, and nobody has said why yet. What\'s the one screen you keep going back to?</p>'+
+    '<p class="st-msg me"><b>Maya</b>The settings page. I keep moving the same toggles.</p>'+
+    '<p class="st-msg me"><b>Jonah</b>The dashboard. Every card wants to be first.</p>'+
+    '<p class="st-sticky"><b>Summary on the board</b>Too many things compete to be first. The nav needs one clear priority.</p>'];
+  let run=0, playing=false, inView=false, act=0;
   const wait=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id===run?res():rej(),ms));
   const add=(html,cls)=>{const e=document.createElement(cls==='st-chips'?'div':'p');e.className=cls;e.innerHTML=html;log.append(e);return e};
   const step=n=>li.forEach((l,i)=>{l.classList.toggle('done',i<n);l.classList.toggle('on',i===n)});
+  const pick=(c,i)=>[...c.children].forEach((x,j)=>x.classList.toggle('pick',j===i));
+  function setAct(a){act=a;tabs.forEach((t,i)=>t.setAttribute('aria-selected',String(i===a)));li.forEach((l,i)=>l.querySelector('span').innerHTML='<b>0'+(i+1)+'</b>'+LABELS[a][i]);}
   async function type(text,id){const e=add('','st-msg me typing');for(const ch of text){e.textContent+=ch;await wait(32,id)}e.classList.remove('typing');}
-  async function ai(text,id,think=1000){const d=add('<i></i><i></i><i></i>','st-dots');await wait(think,id);d.remove();add('<b>Second Thought</b>'+text,'st-msg ai');}
-  async function play(id){
-    log.classList.remove('out'); log.innerHTML=''; step(0);
-    await wait(500,id); await type('Heyy can you give me some ideas for this?',id); await wait(700,id);
+  async function ai(text,id,think=1000){const d=add('<i></i><i></i><i></i>','st-dots');await wait(think,id);d.remove();add(ST+text,'st-msg ai');}
+  async function fresh(id){log.classList.add('out');await wait(500,id);log.innerHTML='';log.classList.remove('out');step(0);await wait(400,id);}
+  async function skill(id){
+    await type('Heyy can you give me some ideas for this?',id); await wait(700,id);
     step(1); await ai("I get that you want this done quickly, but let's spend two minutes on your thinking first.",id,1200); await wait(1800,id);
     step(2); await ai('Where would you start?',id,800);
     const c=add('<i>The user</i><i>The problem</i><i>Not sure yet</i>','st-chips'); await wait(1300,id);
-    c.children[1].classList.add('pick'); await wait(900,id);
+    pick(c,1); await wait(900,id);
     await type('Maybe the booking flow hides the price?',id); await wait(700,id);
     step(3); await ai('Good start. Why would that matter to the person booking?',id,1000); await wait(3400,id);
-    log.classList.add('out'); await wait(600,id);
   }
-  async function loop(){const id=++run;try{while(true)await play(id)}catch(e){}}
-  let inView=false;
-  const sync=()=>{const on=inView&&!document.hidden;if(on&&!visible){visible=true;loop()}else if(!on&&visible){visible=false;run++}};
+  async function plugin(id){
+    add('Maya turned on Second Thought in FigJam','st-sys'); await wait(900,id);
+    await ai("Before we dig in, how's everyone doing?",id,900);
+    const c=add('<i>Stuck</i><i>Frustrated</i><i>Thinking</i><i>Just slow</i>','st-chips'); await wait(1000,id);
+    step(1);
+    pick(c,0); add('<b>Maya</b>Stuck','st-msg me'); await wait(750,id);
+    pick(c,3); add('<b>Jonah</b>Just slow','st-msg me'); await wait(750,id);
+    pick(c,2); add('<b>Priya</b>Thinking','st-msg me'); await wait(1100,id);
+    step(2); await ai("Two of you are stuck on the nav, and nobody has said why yet. What's the one screen you keep going back to?",id,1100); await wait(1500,id);
+    add('<b>Maya</b>The settings page. I keep moving the same toggles.','st-msg me'); await wait(1400,id);
+    add('<b>Jonah</b>The dashboard. Every card wants to be first.','st-msg me'); await wait(1400,id);
+    step(3); add('<b>Summary on the board</b>Too many things compete to be first. The nav needs one clear priority.','st-sticky'); await wait(3800,id);
+  }
+  async function loop(start){const id=++run;let a=start;try{while(true){setAct(a);await fresh(id);await (a?plugin:skill)(id);a=1-a}}catch(e){}}
+  function still(a){run++;setAct(a);log.classList.remove('out');log.innerHTML=STATIC[a];li.forEach(l=>{l.classList.add('done');l.classList.remove('on')});}
+  tabs.forEach((t,i)=>t.addEventListener('click',()=>{if(reduce||!playing){still(i)}else{loop(i)}}));
+  if(reduce) return;
+  const sync=()=>{const on=inView&&!document.hidden;if(on&&!playing){playing=true;loop(act)}else if(!on&&playing){playing=false;run++}};
   new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;sync()})).observe(log);
   document.addEventListener('visibilitychange',sync);
 })();
