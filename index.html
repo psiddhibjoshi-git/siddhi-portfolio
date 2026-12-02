@@ -580,33 +580,14 @@ td.k{font-weight:600}
 .flow.anim .fs.in{opacity:1;transform:none}
 .rew{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rew .card p.big{font-family:var(--f-body);font-size:var(--fs-lead);color:var(--text);line-height:1.35}
-.rblock{display:grid;gap:14px}
-.rblock .rhd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
-.rblock .rhd h3{font-size:var(--fs-h3)}
-.rblock .rhd span{font-size:var(--fs-small);color:var(--muted)}
-.rflow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);gap:10px;align-items:stretch}
-.rflow > .ar{align-self:center}
-.rcol{padding:20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
-.rcol.mid{background:var(--wash);border-color:var(--edge)}
-.rcol h4{font-family:var(--f-display);font-size:var(--fs-small);font-weight:500;color:var(--accent);letter-spacing:0}
-.rcol.mid h4{color:var(--text-muted)}
-.yes,.no,.chg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--fs-small);line-height:1.45}
-.yes li,.no li,.chg li{position:relative;padding-left:22px}
-.yes li::before,.no li::before,.chg li::before{position:absolute;left:0;top:0;font-weight:700}
-.yes li::before{content:"✓";color:var(--text-muted)}
-.no li::before{content:"✕";color:var(--orange-text)}
-.chg li::before{content:"→";color:var(--text)}
-.ethic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.ethic .txt{display:grid;gap:16px}
-.ethic .txt h2{font-size:var(--fs-h2);max-width:20ch}
-.mx{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px}
-.mx .q{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--paper);min-height:118px;display:grid;align-content:space-between;gap:8px;font-size:var(--fs-xs);color:var(--muted);position:relative}
-.mx .q b{font-family:var(--f-display);font-size:var(--fs-h3);color:var(--text-faint);font-weight:600}
-.mx .q.on{background:var(--wash);border-color:var(--edge);color:var(--text-muted)}
-.mx .q.on b{color:var(--text)}
-.mx .q.on i{position:absolute;top:18px;right:18px;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 18%,transparent)}
-.mx .ya{grid-row:1/3;writing-mode:vertical-rl;rotate:180deg;font-size:var(--fs-xs);color:var(--muted);text-align:center}
-.mx .xa{grid-column:2/4;font-size:var(--fs-xs);color:var(--muted);text-align:center}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.tgrid .card{gap:14px}
+.tgrid .cons li{font-size:var(--fs-xs)}
+.tf{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:16px;counter-reset:t}
+.tf li{counter-increment:t;display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;padding-top:16px;border-top:1px dashed var(--line)}
+.tf li::before{content:counter(t,decimal-leading-zero);grid-row:1/3;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--accent);padding-top:4px}
+.tf b{font-family:var(--f-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25;color:var(--text);letter-spacing:-.01em}
+.tf span{font-size:var(--fs-body);color:var(--muted)}
 .impact{display:grid;gap:10px}
 .im{display:grid;grid-template-columns:52px minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center;padding:18px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
 .im:nth-child(even){background:var(--wash);border-color:var(--edge)}
@@ -615,11 +596,9 @@ td.k{font-weight:600}
 .im small{font-size:var(--fs-small);color:var(--muted);line-height:1.45}
 .im small b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500}
 @media (max-width:900px){
-  .scen,.who,.ethic{grid-template-columns:1fr}
+  .scen,.who{grid-template-columns:1fr}
   .scen img{max-width:160px}
   .funnel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
-  .rflow{grid-template-columns:1fr}
-  .rflow > .ar{rotate:90deg}
   .fboard{grid-template-columns:1fr}
 }
 @media (max-width:640px){
@@ -641,6 +620,7 @@ td.k{font-weight:600}
   .venn .mid{width:60%}
   .fs{grid-template-columns:1fr;padding-left:52px}
   .fs-t{position:static}
+  .tgrid{grid-template-columns:1fr}
   .im{grid-template-columns:40px minmax(0,1fr)}
   .im small{grid-column:2}
   .lk + .lk{margin-left:-6px}
@@ -1266,46 +1246,26 @@ td.k{font-weight:600}
 
       <div class="cs-sec" id="s-test" data-toc="Testing">
         <span class="lbl">Testing</span>
-        <h2>What broke, and what we changed.</h2>
-        <p>We tested each intervention twice, on real assignments with grading criteria that rewarded independent reasoning.</p>
-        <div class="rblock">
-          <div class="rhd"><h3>The skill</h3><span>Critique a product in 500 words · 30-min solo sessions · 4 students, then 3</span></div>
-          <div class="rflow">
-            <div class="rcol"><h4>Round 1</h4><ul class="yes"><li>Deeper thinking</li><li>Good questions</li><li>Ownership preserved</li></ul><ul class="no"><li>Felt like a quiz, and too long</li><li>AI slipped into giving answers</li><li>"AI slop" in the final draft</li></ul></div>
-            <span class="ar" aria-hidden="true">→</span>
-            <div class="rcol mid"><h4>What we changed</h4><ul class="chg"><li>Cut the time and capacity questions</li><li>Made questions direct</li><li>Quiz → conversation</li><li>Can reactivate mid-task</li><li>More help while thinking</li></ul></div>
-            <span class="ar" aria-hidden="true">→</span>
-            <div class="rcol"><h4>Round 2</h4><ul class="yes"><li>Simple, meaningful questions</li><li>Talked to classmates</li><li>Pros and cons, not decisions</li></ul><ul class="no"><li>Felt too controlling</li><li>"This or that" narrowed thinking</li><li>Couldn't switch to direct answers</li></ul></div>
+        <h2>What testing taught us.</h2>
+        <p>We tested each intervention in two rounds, on real assignments with grading criteria that rewarded independent reasoning.</p>
+        <div class="tgrid">
+          <div class="card">
+            <span class="lbl">The skill</span>
+            <ul class="cons"><li>2 rounds</li><li>7 students (4, then 3)</li><li>30-min solo sessions</li></ul>
+            <p class="cap">Task: critique a product, service or experience in 500 words.</p>
+            <ol class="tf">
+              <li><b>Questions made students think deeper, and kept the idea theirs.</b><span>They saw the AI as facilitating their thinking, not doing the assignment. Simple questions and the nudge to talk to classmates helped most.</span></li>
+              <li><b>Too much structure felt controlling.</b><span>"This or that" choices narrowed their thinking, and students wanted to skip ahead or get a direct answer once they were ready.</span></li>
+            </ol>
           </div>
-        </div>
-        <div class="rblock">
-          <div class="rhd"><h3>The plugin</h3><span>Affinity-map interview excerpts into insights · 2 groups of 3</span></div>
-          <div class="rflow">
-            <div class="rcol"><h4>Round 1</h4><ul class="yes"><li>A shared conversation</li><li>Accurate board context</li></ul><ul class="no"><li>Generic questions</li><li>Some inputs left out</li></ul></div>
-            <span class="ar" aria-hidden="true">→</span>
-            <div class="rcol mid"><h4>What we changed</h4><ul class="chg"><li>A less direct system prompt</li><li>Merged everyone's input</li><li>Borrowed from the skill</li><li>Dropped the mascot, rebuilt the UI</li></ul></div>
-            <span class="ar" aria-hidden="true">→</span>
-            <div class="rcol"><h4>Round 2</h4><ul class="yes"><li>The end summary was valuable</li><li>Everyone felt part of it</li></ul><ul class="no"><li>Repetitive and nitpicky</li><li>Didn't know when to stop</li></ul></div>
-          </div>
-        </div>
-        <p class="note"><b>Small moment:</b> asking "how much mental capacity do you have?" felt pointless. Students only reach for AI when capacity is already low.</p>
-      </div>
-
-      <div class="cs-sec" id="s-ethics" data-toc="Nudge or push?">
-        <div class="ethic">
-          <div class="txt">
-            <span class="lbl">Is this a nudge or a push?</span>
-            <h2>A facilitator, as long as students stay in control.</h2>
-            <p>It doesn't remove AI or block anything. It lowers the effort of starting to think, and the choice stays with the student.</p>
-            <p class="note"><b>How we used AI:</b> transcribing interviews, organising synthesis, writing prototype code and developing the skill. Not for ideation or designing the interventions.</p>
-          </div>
-          <div class="mx" role="img" aria-label="Eyal's Manipulation Matrix: Second Thought sits in the Facilitator quadrant, because it improves the user's life and we would use it ourselves.">
-            <span class="ya">Improves the user's life? ↑ yes</span>
-            <div class="q"><b>Peddler</b>Improves it, but we wouldn't use it</div>
-            <div class="q on"><i></i><b>Facilitator</b>Improves it, and we'd use it ourselves</div>
-            <div class="q"><b>Dealer</b>Neither</div>
-            <div class="q"><b>Entertainer</b>We'd use it, but it doesn't improve it</div>
-            <span></span><span class="xa">Would we use it ourselves? yes →</span>
+          <div class="card">
+            <span class="lbl">The plugin</span>
+            <ul class="cons"><li>2 rounds</li><li>2 groups of 3</li><li>Shared FigJam board</li></ul>
+            <p class="cap">Task: affinity-map interview excerpts into insights.</p>
+            <ol class="tf">
+              <li><b>A shared conversation made everyone part of it.</b><span>Seeing each other's answers, and the summary building up on the board, helped the group build on one another's ideas.</span></li>
+              <li><b>Without a clear end, it got repetitive.</b><span>Questions turned nitpicky over the rounds, and the group couldn't tell when to stop.</span></li>
+            </ol>
           </div>
         </div>
       </div>
