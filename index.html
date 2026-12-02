@@ -1,3 +1,5 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siddhi Joshi Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -489,6 +491,169 @@ td.k{font-weight:600}
 .next .arr{font-size:2rem;transition:transform .3s}
 .next:hover .arr{transform:translateX(8px)}
 
+/* ---------- second thought: visual-first case study ---------- */
+.cap{font-size:var(--fs-small);color:var(--muted);max-width:64ch}
+.sub{font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500}
+.st-hero{position:relative;margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px) clamp(24px,3vw,40px);display:grid;place-items:center;overflow:hidden}
+.st-hero img{width:min(600px,74%);height:auto;display:block}
+.sbub{position:absolute;max-width:min(300px,40%);padding:12px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:var(--fs-small);line-height:1.45;color:var(--text);box-shadow:0 14px 26px -18px var(--shadow)}
+.sbub b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500;margin-bottom:2px}
+.sbub.me{top:clamp(16px,3vw,32px);right:clamp(16px,6vw,80px);border-bottom-right-radius:4px;background:var(--text);color:var(--bg);border-color:var(--text)}
+.sbub.ai{bottom:clamp(16px,4vw,48px);left:clamp(16px,4vw,48px);border-bottom-left-radius:4px}
+.scen{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:24px;background:var(--paper);border:1px solid var(--line);margin:0}
+.scen blockquote{margin:0;font-family:var(--f-body);font-size:var(--fs-lead);line-height:1.65;color:var(--text)}
+.scen blockquote span{display:block;font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500;margin-bottom:10px}
+.scen mark{background:linear-gradient(var(--highlight),var(--highlight)) no-repeat 0 75%/100% 55%;color:inherit;padding-inline:.08em}
+.scen img{width:100%;max-width:220px;height:auto;justify-self:center}
+.moment{display:grid;grid-template-columns:minmax(0,.75fr) auto minmax(0,1.7fr) auto minmax(0,.75fr);align-items:center;gap:12px}
+.moment .end{padding:16px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:var(--fs-small);text-align:center;color:var(--text)}
+.moment .gap{padding:18px 20px;border-radius:16px;border:1.5px dashed var(--accent);background:var(--orange-tint)}
+.moment .gap b{display:block;font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500;margin-bottom:10px}
+.moment ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.moment li{font-size:var(--fs-xs);padding:.35em .8em;border-radius:99px;background:var(--paper);border:1px solid var(--line)}
+.ar{color:var(--muted);font-size:1.25rem;line-height:1;text-align:center}
+.arrows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.arrows li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.5fr);align-items:center;gap:12px;padding:14px 18px;border-radius:14px;background:var(--paper);border:1px solid var(--line);font-size:var(--fs-small)}
+.arrows li b{font-weight:600;color:var(--text)}
+.arrows li i{font-style:normal;color:var(--accent);text-align:center;font-size:1.1rem}
+.arrows li span{color:var(--muted)}
+.fboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.fcol{padding:22px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.fcol .k{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--accent);letter-spacing:.08em}
+.fcol h3{font-size:var(--fs-h3)}
+.fcol ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:6px}
+.fcol li{font-size:var(--fs-small);padding:.35em .85em;border-radius:99px;background:color-mix(in srgb,var(--wash) 45%,var(--bg));border:1px solid var(--line)}
+.qwall{columns:3 240px;column-gap:14px}
+.qwall blockquote{break-inside:avoid;margin:0 0 14px;padding:20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:var(--fs-body);line-height:1.5;color:var(--text)}
+.qwall blockquote.hi{background:var(--wash);border-color:var(--edge);font-size:var(--fs-lead);line-height:1.4}
+.qwall cite{display:block;margin-top:10px;font-style:normal;font-size:var(--fs-xs);color:var(--muted)}
+.who{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.who .pic{border-radius:24px;background:var(--wash);display:grid;place-items:center;padding:clamp(24px,4vw,48px)}
+.who .pic img{width:min(100%,300px);height:auto}
+.who .txt{display:grid;gap:18px}
+.who .txt h2{font-size:var(--fs-h2);max-width:20ch}
+.who .check{grid-template-columns:1fr}
+.funnel{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;padding-top:12px}
+.stg{position:relative;padding:18px 16px;border-radius:16px;background:var(--paper);border:1px solid var(--line);display:grid;gap:8px;align-content:start}
+.stg .L{font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);line-height:1;color:var(--text-faint)}
+.stg h3{font-size:var(--fs-body)}
+.stg p{font-size:var(--fs-small);color:var(--muted);line-height:1.45}
+.stg.hot{background:var(--wash);border-color:var(--edge)}
+.stg.hot .L{color:var(--orange)}
+.stg.hot::before{content:"tipping point";position:absolute;top:-11px;left:12px;font-size:var(--fs-xs);line-height:1.6;padding:0 .7em;border-radius:99px;background:var(--accent);color:var(--on-accent)}
+.chain{display:flex;flex-wrap:wrap;align-items:center;row-gap:12px}
+.lk{padding:10px 22px;border-radius:99px;border:2px solid var(--text);font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);background:var(--paper);text-align:center;line-height:1.3}
+.lk + .lk{margin-left:-8px}
+.lk small{display:block;font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--muted);font-weight:400}
+.lk.weak{border:2px dashed var(--orange);color:var(--accent);background:var(--orange-tint)}
+.lk.weak small{color:var(--accent)}
+.venn{position:relative;display:flex;justify-content:center;align-items:center;padding-block:8px}
+.venn .c{width:min(48%,360px);aspect-ratio:1;border-radius:50%;display:grid;align-content:center;gap:6px;padding:0 9%;font-size:var(--fs-small);color:var(--muted)}
+.venn .c b{font-family:var(--f-display);font-size:var(--fs-h3);color:var(--text);font-weight:600}
+.venn .c div{max-width:58%}
+.venn .a{background:color-mix(in srgb,var(--wash) 75%,transparent);border:1.5px solid var(--edge);margin-right:-12%;justify-items:start}
+.venn .b{background:color-mix(in srgb,var(--orange-tint) 75%,transparent);border:1.5px solid var(--orange);justify-items:end;text-align:right}
+.venn .mid{position:absolute;left:50%;top:50%;translate:-50% -50%;width:min(15%,110px);text-align:center;font-size:var(--fs-xs);line-height:1.45;color:var(--text);display:grid;gap:8px}
+.venn .mid b{font-family:var(--f-display);color:var(--accent);font-weight:500}
+.sol{display:grid;gap:24px;padding-top:32px;border-top:1px solid var(--line)}
+.sol .shd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,3vw,32px);align-items:start}
+.sol .no{font-family:var(--f-display);font-weight:700;font-size:var(--fs-display);line-height:.9;color:var(--orange)}
+.sol .shd h3{font-size:var(--fs-h2);max-width:22ch;margin-top:8px}
+.sol .shd p{margin-top:12px;max-width:60ch;color:var(--muted)}
+.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:j;position:relative}
+.journey::before{content:"";position:absolute;left:17px;right:8%;top:17px;border-top:1.5px dashed var(--edge)}
+.journey li{counter-increment:j;display:grid;gap:8px;align-content:start;font-size:var(--fs-small);line-height:1.4;position:relative}
+.journey li::before{content:counter(j,decimal-leading-zero);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--accent);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;background:var(--bg);position:relative}
+.journey li.key::before{background:var(--accent);color:var(--on-accent)}
+.journey b{font-weight:600;color:var(--text)}
+.journey span{color:var(--muted)}
+.panel{border-radius:24px;background:var(--wash);padding:clamp(18px,4vw,44px);display:grid;gap:clamp(14px,2vw,22px)}
+.shot{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
+.shot img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 18px 30px -22px var(--shadow)}
+.shot figcaption{font-size:var(--fs-small);color:var(--text-muted)}
+.panel.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.panel.sk .stack{display:grid;gap:clamp(14px,2vw,22px)}
+.panel.pl .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,22px);max-width:760px;justify-self:center;width:100%}
+.rew{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.rew .card p.big{font-family:var(--f-body);font-size:var(--fs-lead);color:var(--text);line-height:1.35}
+.rblock{display:grid;gap:14px}
+.rblock .rhd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline}
+.rblock .rhd h3{font-size:var(--fs-h3)}
+.rblock .rhd span{font-size:var(--fs-small);color:var(--muted)}
+.rflow{display:grid;grid-template-columns:minmax(0,1fr) 22px minmax(0,1fr) 22px minmax(0,1fr);gap:10px;align-items:stretch}
+.rflow > .ar{align-self:center}
+.rcol{padding:20px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:grid;gap:12px;align-content:start}
+.rcol.mid{background:var(--wash);border-color:var(--edge)}
+.rcol h4{font-family:var(--f-display);font-size:var(--fs-small);font-weight:500;color:var(--accent);letter-spacing:0}
+.rcol.mid h4{color:var(--text-muted)}
+.yes,.no,.chg{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:var(--fs-small);line-height:1.45}
+.yes li,.no li,.chg li{position:relative;padding-left:22px}
+.yes li::before,.no li::before,.chg li::before{position:absolute;left:0;top:0;font-weight:700}
+.yes li::before{content:"✓";color:var(--text-muted)}
+.no li::before{content:"✕";color:var(--orange-text)}
+.chg li::before{content:"→";color:var(--text)}
+.dleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.dleg div{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:var(--fs-small);color:var(--muted);line-height:1.5}
+.dleg b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
+.dleg code{font-family:var(--f-mono);color:var(--accent);font-weight:600}
+.diary-wrap{overflow-x:auto;padding:clamp(16px,3vw,28px);border-radius:24px;background:var(--paper);border:1px solid var(--line)}
+.diary{display:grid;grid-template-columns:72px repeat(6,minmax(64px,1fr));gap:8px;min-width:520px;align-items:center}
+.diary .dh{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--muted);text-align:center}
+.diary .nm{font-family:var(--f-display);font-weight:600;font-size:var(--fs-small)}
+.dc{padding:14px 4px;border-radius:12px;background:var(--wash);text-align:center;font-family:var(--f-mono);font-weight:600;font-size:var(--fs-small);letter-spacing:.06em;color:var(--text)}
+.dc.f{background:color-mix(in srgb,var(--wash) 35%,var(--bg));border:1px solid var(--edge)}
+.dc.off{background:transparent;border:1px dashed var(--line);color:var(--text-faint);font-weight:400;font-size:var(--fs-xs);letter-spacing:0}
+.ethic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ethic .txt{display:grid;gap:16px}
+.ethic .txt h2{font-size:var(--fs-h2);max-width:20ch}
+.mx{display:grid;grid-template-columns:22px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:8px}
+.mx .q{padding:18px;border-radius:16px;border:1px solid var(--line);background:var(--paper);min-height:118px;display:grid;align-content:space-between;gap:8px;font-size:var(--fs-xs);color:var(--muted);position:relative}
+.mx .q b{font-family:var(--f-display);font-size:var(--fs-h3);color:var(--text-faint);font-weight:600}
+.mx .q.on{background:var(--wash);border-color:var(--edge);color:var(--text-muted)}
+.mx .q.on b{color:var(--text)}
+.mx .q.on i{position:absolute;top:18px;right:18px;width:14px;height:14px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 6px color-mix(in srgb,var(--orange) 18%,transparent)}
+.mx .ya{grid-row:1/3;writing-mode:vertical-rl;rotate:180deg;font-size:var(--fs-xs);color:var(--muted);text-align:center}
+.mx .xa{grid-column:2/4;font-size:var(--fs-xs);color:var(--muted);text-align:center}
+.impact{display:grid;gap:10px}
+.im{display:grid;grid-template-columns:52px minmax(0,1.4fr) minmax(0,1fr);gap:18px;align-items:center;padding:18px 22px;border-radius:18px;background:var(--paper);border:1px solid var(--line)}
+.im:nth-child(even){background:var(--wash);border-color:var(--edge)}
+.im .n{font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);color:var(--orange);line-height:1}
+.im p{color:var(--text)}
+.im small{font-size:var(--fs-small);color:var(--muted);line-height:1.45}
+.im small b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500}
+@media (max-width:900px){
+  .scen,.who,.ethic{grid-template-columns:1fr}
+  .scen img{max-width:160px}
+  .funnel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+  .journey{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
+  .journey::before{display:none}
+  .rflow{grid-template-columns:1fr}
+  .rflow > .ar{rotate:90deg}
+  .fboard{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .st-hero{padding-top:20px;gap:10px}
+  .st-hero img{width:100%}
+  .sbub{position:static;max-width:none}
+  .sbub.me{justify-self:end;margin-left:20%}
+  .sbub.ai{justify-self:start;margin-right:16%}
+  .moment{grid-template-columns:1fr}
+  .moment .ar{rotate:90deg}
+  .arrows li{grid-template-columns:1fr;gap:4px}
+  .arrows li i{text-align:left;rotate:90deg;width:1em}
+  .funnel,.journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .venn{flex-direction:column}
+  .venn .c{width:84%;padding:0 14%}
+  .venn .c div{max-width:none}
+  .venn .a{margin:0 0 -26% 0;justify-items:center;text-align:center;align-content:start;padding-top:16%}
+  .venn .b{justify-items:center;text-align:center;align-content:end;padding-bottom:16%}
+  .venn .mid{width:60%}
+  .panel.sk,.rew,.dleg{grid-template-columns:1fr}
+  .im{grid-template-columns:40px minmax(0,1fr)}
+  .im small{grid-column:2}
+  .lk + .lk{margin-left:-6px}
+}
+
 /* ---------- responsive ---------- */
 @media (max-width:900px){
   .foot-grid{grid-template-columns:auto minmax(0,1fr)}
@@ -966,146 +1131,270 @@ td.k{font-weight:600}
       <div><dt>Tools</dt><dd>Claude Code, FigJam</dd></div>
     </dl>
   </div>
-  <div class="wrap"><div class="ph cs-hero"><span class="hand">hero: the skill conversation next to the plugin on a FigJam board</span></div></div>
+  <div class="wrap"><figure class="st-hero">
+    <img src="img/st-laptop.webp" width="900" height="541" alt="Line illustration of a student lying on her stomach, typing on a laptop">
+    <p class="sbub me">Heyy can you give me some ideas for this?</p>
+    <p class="sbub ai"><b>Second Thought</b>I get that you want this done quickly, but let's use a couple of minutes to sharpen your own thinking first.</p>
+  </figure></div>
   <div class="wrap cs-body">
     <aside class="toc"><div class="eyebrow">On this page</div><ul></ul></aside>
     <div class="cs-main">
-      <div class="cs-sec" id="s-context" data-toc="Overview">
-        <span class="lbl">Context</span>
-        <h2>One small action: try it yourself before opening AI.</h2>
-        <p>Four players shape that moment, and they pull in different directions. College AI policy only covers what gets declared after submission, not the two minutes before a student opens an AI tool.</p>
-        <div class="players">
-          <div class="card"><h3>The student</h3><p>Work that's finished and feels like their own thinking</p></div>
-          <div class="card"><h3>Group mates</h3><p>To move fast, setting a pace others feel they must match</p></div>
-          <div class="card"><h3>Faculty</h3><p>Proof of learning, while setting the stacked deadlines</p></div>
-          <div class="card"><h3>The AI tool</h3><p>Nothing. A passable answer, instantly, at no visible cost</p></div>
-        </div>
-        <ul class="cons"><li>Ethics-safe: no restricting or policing AI use</li><li>Students can dismiss the nudge anytime</li><li>The key moment can't be observed directly</li><li><span class="tbd">other constraints</span></li></ul>
-      </div>
 
       <div class="cs-sec" id="s-problem" data-toc="The problem">
         <span class="lbl">The problem</span>
+        <h2>Students open AI the moment they're stuck, then regret it.</h2>
+        <p>They want ideas that are their own. But with a deadline close, AI is faster, so it becomes the first step in their thinking instead of the second.</p>
+        <figure class="scen">
+          <blockquote><span>The scenario we designed for</span>I have to finish this assignment today, and I'm <mark>running out of time</mark>. I want to figure it out myself, but <mark>AI is faster, more convenient</mark>, and helps me when I'm stuck. <mark>Everyone in my group is using it too</mark>, so with the deadline right there, why not just use it? But <mark>I regret it because the idea doesn't feel like mine</mark>, and I feel like I could've done it myself.</blockquote>
+          <img src="img/st-think.webp" width="560" height="837" loading="lazy" alt="Line illustration of a student resting her chin on her hand, thinking">
+        </figure>
+        <p class="sub">The moment we designed for</p>
+        <div class="moment">
+          <div class="end">Gets the assignment</div>
+          <span class="ar" aria-hidden="true">→</span>
+          <div class="gap"><b>The two minutes in between</b><ul><li>Opens an AI tool</li><li>Switches tabs</li><li>Starts typing a prompt</li><li>Stares at a blank doc</li></ul></div>
+          <span class="ar" aria-hidden="true">→</span>
+          <div class="end">Asks AI to do it</div>
+        </div>
+        <p class="cap">College AI policy covers what students declare after they submit. Nothing covers these two minutes before.</p>
+      </div>
+
+      <div class="cs-sec" id="s-system" data-toc="The system">
+        <span class="lbl">Who shapes that moment</span>
+        <h2>Four players, pulling in different directions.</h2>
+        <div class="players">
+          <div class="card"><span class="num">wants</span><h3>The student</h3><p>Work that's finished and feels like their own thinking</p></div>
+          <div class="card"><span class="num">wants</span><h3>Group mates</h3><p>To move fast, setting a pace others feel they must match</p></div>
+          <div class="card"><span class="num">wants</span><h3>Faculty</h3><p>Evidence of thinking, while setting stacked deadlines</p></div>
+          <div class="card"><span class="num">offers</span><h3>The AI tool</h3><p>An answer that's good enough, instantly, at no visible cost</p></div>
+        </div>
+        <p class="sub">What already exists, and why it doesn't help</p>
+        <ul class="arrows">
+          <li><b>AI policy</b><i aria-hidden="true">→</i><span>Only covers what's declared after submission</span></li>
+          <li><b>Long, open-ended briefs</b><i aria-hidden="true">→</i><span>"Something is better than nothing"</span></li>
+          <li><b>Stacked deadlines</b><i aria-hidden="true">→</i><span>Fear of losing grades beats wanting to think</span></li>
+        </ul>
+      </div>
+
+      <div class="cs-sec" id="s-research" data-toc="Research">
+        <span class="lbl">Research</span>
         <h2>We thought it was laziness. It was the group.</h2>
-        <p>We assumed students use AI because they leave work till the last minute. Interviews told a different story.</p>
-        <p class="pq">“Unless it's a group project where… I see them using a lot of AI, then slightly, yeah, I end up using it too.”<cite>Student interview</cite></p>
-        <p>AI use was social. Students watched teammates move faster and felt they had to keep up, and many reached for it out of habit. <b>They could choose; the choice just didn't feel like theirs.</b></p>
-      </div>
-
-      <div class="cs-sec" id="s-process" data-toc="Process">
-        <span class="lbl">How we found out</span>
-        <h2>12 interviews, 8 target users, 5 lenses.</h2>
-        <p>We focused on the 8 students who matched our target: capable, reach for AI early, regret it. Each behavioural framework answered a different question.</p>
-        <div class="tbl-wrap"><table><thead><tr><th>Framework</th><th>Question it answered</th><th>What it showed</th></tr></thead><tbody>
-          <tr><td class="k">CREATE</td><td>What happens just before reaching for AI?</td><td>The decision turns social at Evaluation: deadline + ease + "my group is doing it"</td></tr>
-          <tr><td class="k">Self-Determination Theory</td><td>What need goes unmet?</td><td>Competence and relatedness</td></tr>
-          <tr><td class="k">Fogg's ability chain</td><td>Where is the behaviour hardest?</td><td>Time, mental effort and routine</td></tr>
-          <tr><td class="k">Hook Model</td><td>What would make a new habit stick?</td><td>A sense of "I figured it out", alone and together</td></tr>
-          <tr><td class="k">Manipulation Matrix</td><td>Is our nudge ethical?</td><td>Facilitator, if students stay in control</td></tr>
-        </tbody></table></div>
-      </div>
-
-      <div class="cs-sec" id="s-learn" data-toc="What we learned">
-        <span class="lbl">What we learned</span>
-        <h2>The barriers and the drivers.</h2>
-        <div class="ins">
-          <div class="card"><span class="num">1</span><h3>Being stuck is the trigger, not the assignment</h3><p>Students open AI when they hit a roadblock with a deadline close.</p><p class="q">“I use AI when I'm already very stuck or when I'm already running out of time.”</p><p class="so"><b>So:</b> intervene at the roadblock.</p></div>
-          <div class="card"><span class="num">2</span><h3>A group decision disguised as a personal one</h3><p>Choosing to think alone feels like falling behind.</p><p class="q">“If our college didn't use AI at all… I'd feel much more confident.”</p><p class="so"><b>So:</b> make AI use something groups do together. <span class="fchip">Relatedness</span></p></div>
-          <div class="card"><span class="num">3</span><h3>The regret is about ownership</h3><p>Students could do the work. The idea just didn't feel like theirs.</p><p class="q">“Sometimes it feels like I've borrowed ideas from the AI…”</p><p class="so"><b>So:</b> help students make the first move themselves. <span class="fchip">Competence</span></p></div>
-          <div class="card"><span class="num">4</span><h3>Starting is the hardest part</h3><p>A blank page under deadline pressure makes AI the easy path, and repetition makes it a habit.</p><p class="so"><b>So:</b> make the first attempt tiny, structured, and inside tools students already use.</p></div>
+        <p>We interviewed 12 students and focused on the 8 who matched our target. They knew they could figure things out. At a roadblock, under a deadline, AI just felt faster.</p>
+        <div class="stats">
+          <div class="stat"><div class="n"><span class="count" data-to="12">12</span></div><p>students interviewed</p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="8">8</span></div><p>matched our target user</p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="3">3</span></div><p>patterns: why, regret, when</p></div>
+        </div>
+        <div class="fboard">
+          <div class="fcol"><span class="k">01 · USE</span><h3>Why they reach for AI</h3><ul><li>Speed &amp; convenience</li><li>A thinking partner</li><li>Skill gaps</li><li>Hitting a roadblock</li><li>Finding the right words</li></ul></div>
+          <div class="fcol"><span class="k">02 · REGRET</span><h3>Why it feels bad after</h3><ul><li>Not their own idea</li><li>Could have done it themselves</li><li>Loss of ownership</li><li>Everyone else does it</li></ul></div>
+          <div class="fcol"><span class="k">03 · TIMING</span><h3>When it's most likely</h3><ul><li>Deadline pressure</li><li>Peer pressure</li></ul></div>
+        </div>
+        <div class="qwall">
+          <blockquote class="hi">“Unless it's a group project where… I see them using a lot of AI, then slightly, yeah, I end up using it too.”<cite>Student interview</cite></blockquote>
+          <blockquote>“I use AI when I'm already very stuck or when I'm already running out of time.”<cite>Student interview</cite></blockquote>
+          <blockquote>“It's taking my agency away from me, to put it very bluntly.”<cite>Student interview</cite></blockquote>
+          <blockquote>“Sometimes it feels like I've borrowed ideas from the AI, or that the AI has influenced me so much that I'm just doing what it wants.”<cite>Student interview</cite></blockquote>
+          <blockquote>“If our college didn't use AI at all… I'd feel much more confident.”<cite>Student interview</cite></blockquote>
         </div>
       </div>
 
-      <div class="cs-sec" id="s-who" data-toc="Who we designed for">
-        <span class="lbl">Who we designed for</span>
-        <div class="feat">
-          <div class="ph" style="min-height:260px"><span class="hand">your student illustration</span></div>
-          <div style="display:grid;gap:16px;align-content:center">
-            <p>A capable student who turns to AI for speed or when stuck, before developing their own ideas, and then feels they've lost ownership.</p>
-            <p class="pq">“I want to figure it out myself, but AI is faster, and everyone in my group is using it. So, why not? But then the idea doesn't feel like mine.”</p>
+      <div class="cs-sec" id="s-who" data-toc="Who it's for">
+        <div class="who">
+          <div class="pic"><img src="img/st-wave.webp" width="560" height="509" loading="lazy" alt="Line illustration of a student waving hello"></div>
+          <div class="txt">
+            <span class="lbl">Who we designed for</span>
+            <h2>Capable, short on time, a little regretful.</h2>
+            <ul class="check">
+              <li>Can do the work, but turns to AI for speed or when stuck</li>
+              <li>Asks AI before forming an idea of their own</li>
+              <li>Regrets it because the idea stops feeling like theirs</li>
+            </ul>
+            <p class="note"><b>What they want:</b> to finish assignments without the regret.</p>
           </div>
         </div>
+      </div>
+
+      <div class="cs-sec" id="s-why" data-toc="Why it happens">
+        <span class="lbl">Why it happens</span>
+        <h2>The choice tips at the moment of evaluation.</h2>
+        <p>We traced the decision through the CREATE funnel. Students have the ability; time, effort and their group push them over.</p>
+        <div class="funnel">
+          <div class="stg"><span class="L">C</span><h3>Cue</h3><p>Stuck, a deadline close, a blank document</p></div>
+          <div class="stg"><span class="L">R</span><h3>Reaction</h3><p>"Why not just use it?" Teammates already are</p></div>
+          <div class="stg hot"><span class="L">E</span><h3>Evaluation</h3><p>Deadline + convenience + the group make AI the practical choice</p></div>
+          <div class="stg"><span class="L">A</span><h3>Ability</h3><p>The skill is there. Time and mental effort aren't</p></div>
+          <div class="stg"><span class="L">T</span><h3>Timing</h3><p>Strongest right before a deadline</p></div>
+          <div class="stg"><span class="L">E</span><h3>Experience</h3><p>Regret and lost ownership, and the cycle repeats</p></div>
+        </div>
+        <p class="sub">Where the chain breaks</p>
+        <div class="chain">
+          <span class="lk weak">Time<small>weak</small></span>
+          <span class="lk weak">Mental effort<small>weak</small></span>
+          <span class="lk weak">Routine<small>weak</small></span>
+          <span class="lk">Physical effort<small>strong</small></span>
+          <span class="lk">Money<small>strong</small></span>
+        </div>
+        <p class="cap">A behaviour is only as easy as its weakest link. AI is free and a click away, so the links that break are time, effort and habit.</p>
       </div>
 
       <div class="cs-sec" id="s-q" data-toc="The question">
-        <div class="hmw"><span class="lbl">The question</span><p class="big">How might we make AI the second step in a student's thinking, not the first, without taking AI away?</p>
-          <div class="split"><div><b>Solo</b>When a student asks AI to solve an assignment, it shifts into a thinking mode first.</div><div><b>Group</b>When a teammate opens the plugin in a shared FigJam, a sign the group is stuck.</div></div>
+        <div class="hmw"><span class="lbl">The question</span><p class="big">How might we make AI the second step in a student's thinking, without taking AI away?</p>
+          <div class="split"><div><b>Lever 1 · Competence</b>Help students think critically about what they give AI, so the first idea is theirs.</div><div><b>Lever 2 · Relatedness</b>Turn AI use from something students do alone into something the group does together.</div></div>
         </div>
+        <ul class="arrows">
+          <li><b>Mental effort is high</b><i aria-hidden="true">→</i><span>Ask for a tiny first attempt, so the idea starts as theirs</span></li>
+          <li><b>Time feels short</b><i aria-hidden="true">→</i><span>Give thinking a structure, so it doesn't feel slow</span></li>
+          <li><b>The routine says "open AI"</b><i aria-hidden="true">→</i><span>Change what happens first when stuck, and bring the group in</span></li>
+        </ul>
       </div>
 
-      <div class="cs-sec" id="s-dec" data-toc="Key decisions">
-        <span class="lbl">Key decisions</span>
-        <h2>What we chose, and what it cost.</h2>
-        <div class="dec">
-          <div class="d"><span class="num">1</span><div><h3>Meet students inside AI, not before it</h3><div class="ctb"><div><b>Chose</b>A skill inside the AI tools students already use, and a plugin inside FigJam.</div><div><b>Because</b>Our first idea, a screen companion, made students open a new tool: the very effort we wanted to remove. <span class="fchip">I4</span></div><div><b>Tradeoff</b>We catch students slightly later, once they've already reached for AI.</div></div></div></div>
-          <div class="d"><span class="num">2</span><div><h3>Ask before answering, never block</h3><div class="ctb"><div><b>Chose</b>When asked for an answer, the skill switches to questions and a quick first attempt.</div><div><b>Because</b>The regret was about ownership, and our ethics brief ruled out policing. <span class="fchip">I3</span></div><div><b>Tradeoff</b>Slower than an answer; too many questions feel like a quiz. Testing proved it.</div></div></div></div>
-          <div class="d"><span class="num">3</span><div><h3>Two interventions, solo and group</h3><div class="ctb"><div><b>Chose</b>A skill for individuals, a shared plugin for teams.</div><div><b>Because</b>If peers drive the habit, the group needs its own nudge. <span class="fchip">I2</span></div><div><b>Tradeoff</b>Twice the building and testing; the plugin only works in FigJam.</div></div></div></div>
-          <div class="d"><span class="num">4</span><div><h3>Make the first step tiny</h3><div class="ctb"><div><b>Chose</b>Multiple-choice and quick inputs to get a first thought down fast.</div><div><b>Because</b>Starting is the hardest part. <span class="fchip">I4</span></div><div><b>Tradeoff</b>"This or that" can narrow thinking to our choices. Round 2 said so.</div></div></div></div>
+      <div class="cs-sec" id="s-solution" data-toc="The solution">
+        <span class="lbl">The solution</span>
+        <h2>Two interventions that ask before they answer.</h2>
+        <p>One lives inside the AI assistant students already use. The other lives in the FigJam file their group already shares.</p>
+        <div class="venn" role="img" aria-label="Two overlapping circles: the skill for solo work and the plugin for group work. Both ask questions instead of giving answers, are easy to dismiss, and leave the decision to the student.">
+          <div class="c a"><div><b>The skill</b><br>Solo work, inside Claude. Wakes up when a student asks AI to do an assignment.</div></div>
+          <div class="c b"><div><b>The plugin</b><br>Group work, inside FigJam. A teammate turns it on when the group is stuck.</div></div>
+          <div class="mid"><b>Both</b><span>Ask, don't answer</span><span>Easy to dismiss</span><span>Student decides</span></div>
         </div>
-      </div>
 
-      <div class="cs-sec" id="s-built" data-toc="What we built">
-        <span class="lbl">What we built</span>
-        <h2>A thinking guide and a facilitator.</h2>
-        <div class="build">
-          <div class="card"><span class="lbl">The skill · inside your AI assistant</span>
-            <ol class="steps">
-              <li><span><b>Calibrate.</b> <span>How deep, and solo or team?</span></span></li>
-              <li><span><b>First attempt.</b> <span>Quick inputs or multiple choice.</span></span></li>
-              <li><span><b>Develop &amp; challenge.</b> <span>AI builds on it and pushes back.</span></span></li>
-              <li><span><b>Connect with peers.</b> <span>A nudge to check in with classmates.</span></span></li>
-              <li><span><b>Find a direction.</b> <span>Student approves a summary of their own thinking.</span></span></li>
-            </ol>
-            <div class="ph"><span class="hand">2–3 skill screens + link</span></div>
-          </div>
-          <div class="card"><span class="lbl">The plugin · for stuck teams in FigJam</span>
-            <ol class="steps">
-              <li><span><b>Check in.</b> <span>Stuck, frustrated, thinking, or fine-just-slow.</span></span></li>
-              <li><span><b>Five rounds.</b> <span>Targeted questions from what's on the board.</span></span></li>
-              <li><span><b>Shared memory.</b> <span>A summary sticky updates each round.</span></span></li>
-              <li><span><b>A direction, not an answer.</b> <span>Built from the group's own discussion.</span></span></li>
-            </ol>
-            <div class="ph"><span class="hand">2–3 plugin screens + link</span></div>
+        <div class="sol">
+          <div class="shd"><span class="no">01</span><div><span class="lbl">The skill · solo work, inside Claude</span><h3>Ask AI to do it for you, and it asks you first.</h3><p>Paste an assignment or say "do this for me", and the skill switches into a questioning mode. Quick choices get a first thought down; then it builds on it and pushes back.</p></div></div>
+          <ol class="journey">
+            <li><b>Assignment</b><span>A task arrives</span></li>
+            <li><b>Roadblock</b><span>The student gets stuck</span></li>
+            <li class="key"><b>Reaches for AI</b><span>The skill wakes up</span></li>
+            <li><b>Quick first attempt</b><span>Multiple choice, short inputs</span></li>
+            <li><b>Develop &amp; challenge</b><span>AI builds on it and pushes back</span></li>
+            <li><b>Finds a direction</b><span>The student decides</span></li>
+          </ol>
+          <div class="panel sk">
+            <figure class="shot"><img src="img/st-sk1.webp" width="624" height="780" loading="lazy" alt="Claude chat: the student types 'do this for me', the skill loads and replies that they should spend a couple of minutes sharpening their own thinking first, then asks about time, depth and solo or team"><figcaption>"Do this for me" becomes a couple of minutes of their own thinking first.</figcaption></figure>
+            <div class="stack">
+              <figure class="shot"><img src="img/st-sk2.webp" width="628" height="303" loading="lazy" alt="A multiple-choice question: how deep do you want to go on this one, from just get it done to want it strong"><figcaption>One tap to calibrate how deep to go.</figcaption></figure>
+              <figure class="shot"><img src="img/st-sk3.webp" width="613" height="546" loading="lazy" alt="Claude suggests checking how a couple of batchmates are tackling the assignment, then asks for the second problem the student noticed"><figcaption>A nudge to check in with classmates, then back to their own idea.</figcaption></figure>
+            </div>
           </div>
         </div>
-        <p class="note"><b>The reward:</b> "I actually figured that out" for the self, "we thought this through together" for the group.</p>
+
+        <div class="sol">
+          <div class="shd"><span class="no">02</span><div><span class="lbl">The plugin · group work, inside FigJam</span><h3>When the group is stuck, everyone gets a turn.</h3><p>One teammate turns it on. Everyone checks in, then answers focused questions round by round, while a summary builds up on the board.</p></div></div>
+          <ol class="journey">
+            <li><b>Roadblock</b><span>The group gets stuck</span></li>
+            <li class="key"><b>Turned on</b><span>One member starts it</span></li>
+            <li><b>Check in</b><span>Stuck, frustrated, thinking, or just slow</span></li>
+            <li><b>Focused questions</b><span>Prompts and cues, no answers</span></li>
+            <li><b>Visible to all</b><span>Everyone sees the conversation</span></li>
+            <li><b>A direction</b><span>Built from their own discussion</span></li>
+          </ol>
+          <div class="panel pl">
+            <figure class="shot"><img src="img/st-pl3.webp" width="1100" height="675" loading="lazy" alt="FigJam board with the Duck Check-In plugin open in round 4, beside a pink sticky note on the board holding the latest question"><figcaption>The question lands on the board as a sticky, so the thinking stays where the group works.</figcaption></figure>
+            <div class="duo">
+              <figure class="shot"><img src="img/st-pl1.webp" width="600" height="814" loading="lazy" alt="Round 1: each teammate shares how they're doing: stuck, fine but slow, thinking"><figcaption>Round 1: everyone says how they're doing.</figcaption></figure>
+              <figure class="shot"><img src="img/st-pl2.webp" width="600" height="814" loading="lazy" alt="Round 2: the plugin notices two teammates are stuck on the navigation and asks which screen they keep going back to"><figcaption>Round 2: questions built from what's on the board.</figcaption></figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="rew">
+          <div class="card"><span class="lbl">Self reward · competence</span><p class="big">“I was actually able to figure something out.”</p></div>
+          <div class="card"><span class="lbl">Tribe reward · relatedness</span><p class="big">“I can think this through with my group.”</p></div>
+        </div>
       </div>
 
       <div class="cs-sec" id="s-test" data-toc="Testing">
         <span class="lbl">Testing</span>
         <h2>What broke, and what we changed.</h2>
-        <p>Two rounds per intervention, with a real assignment and grading criteria that included independent reasoning. Then a week-long diary study.</p>
-        <div class="tbl-wrap"><table><thead><tr><th>Skill</th><th>What worked</th><th>What broke</th><th>What we changed</th></tr></thead><tbody>
-          <tr><td class="k">Round 1 · 4 students</td><td>Deeper thinking; AI felt like a facilitator</td><td>Question fatigue; AI slipped into answers; "AI slop" drafts</td><td>Fewer calibration questions; quiz → conversation; reactivates mid-task</td></tr>
-          <tr><td class="k">Round 2 · 3 students</td><td>Students talked to classmates; questions felt meaningful</td><td>"Too controlling"; options narrowed thinking; no way to get a direct answer</td><td>Led to our biggest reflection ↓</td></tr>
-        </tbody></table></div>
-        <p class="note"><b>Small moment:</b> asking "how much mental capacity do you have?" felt pointless. Students only reach for AI when capacity is already low.</p>
-        <div class="tbl-wrap"><table><thead><tr><th>Plugin</th><th>What worked</th><th>What broke</th><th>What we changed</th></tr></thead><tbody>
-          <tr><td class="k">Group 1 · 3 people</td><td>A shared AI chat with board context</td><td>Generic questions; some input ignored</td><td>Softer tone; everyone's input in each question; no mascot; rebuilt UI</td></tr>
-          <tr><td class="k">Group 2 · 3 people</td><td>Everyone felt included; the summary helped ideation</td><td>Repetitive, nitpicky, didn't know when to stop</td><td><span class="tbd">what you'd change next</span></td></tr>
-        </tbody></table></div>
-        <div class="stats">
-          <div class="stat"><div class="n"><span class="count" data-to="9">9</span></div><p>diary entries from 2 students over a week <span class="tbd">verify</span></p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="8">8</span>/9</div><p>felt good after using the skill</p></div>
+        <p>We tested each intervention twice, on real assignments with grading criteria that rewarded independent reasoning.</p>
+        <div class="rblock">
+          <div class="rhd"><h3>The skill</h3><span>Critique a product in 500 words · 30-min solo sessions · 4 students, then 3</span></div>
+          <div class="rflow">
+            <div class="rcol"><h4>Round 1</h4><ul class="yes"><li>Deeper thinking</li><li>Good questions</li><li>Ownership preserved</li></ul><ul class="no"><li>Felt like a quiz, and too long</li><li>AI slipped into giving answers</li><li>"AI slop" in the final draft</li></ul></div>
+            <span class="ar" aria-hidden="true">→</span>
+            <div class="rcol mid"><h4>What we changed</h4><ul class="chg"><li>Cut the time and capacity questions</li><li>Made questions direct</li><li>Quiz → conversation</li><li>Can reactivate mid-task</li><li>More help while thinking</li></ul></div>
+            <span class="ar" aria-hidden="true">→</span>
+            <div class="rcol"><h4>Round 2</h4><ul class="yes"><li>Simple, meaningful questions</li><li>Talked to classmates</li><li>Pros and cons, not decisions</li></ul><ul class="no"><li>Felt too controlling</li><li>"This or that" narrowed thinking</li><li>Couldn't switch to direct answers</li></ul></div>
+          </div>
         </div>
-        <p class="pq">“I felt more in control of how I was using AI… it pushed me to do things by myself.”<cite>Aarul, diary study</cite></p>
+        <div class="rblock">
+          <div class="rhd"><h3>The plugin</h3><span>Affinity-map interview excerpts into insights · 2 groups of 3</span></div>
+          <div class="rflow">
+            <div class="rcol"><h4>Round 1</h4><ul class="yes"><li>A shared conversation</li><li>Accurate board context</li></ul><ul class="no"><li>Generic questions</li><li>Some inputs left out</li></ul></div>
+            <span class="ar" aria-hidden="true">→</span>
+            <div class="rcol mid"><h4>What we changed</h4><ul class="chg"><li>A less direct system prompt</li><li>Merged everyone's input</li><li>Borrowed from the skill</li><li>Dropped the mascot, rebuilt the UI</li></ul></div>
+            <span class="ar" aria-hidden="true">→</span>
+            <div class="rcol"><h4>Round 2</h4><ul class="yes"><li>The end summary was valuable</li><li>Everyone felt part of it</li></ul><ul class="no"><li>Repetitive and nitpicky</li><li>Didn't know when to stop</li></ul></div>
+          </div>
+        </div>
+        <p class="note"><b>Small moment:</b> asking "how much mental capacity do you have?" felt pointless. Students only reach for AI when capacity is already low.</p>
+      </div>
+
+      <div class="cs-sec" id="s-diary" data-toc="A week later">
+        <span class="lbl">A week in real life</span>
+        <h2>Then two students kept it for a week.</h2>
+        <p>The skill lived in their own Claude account. After each use, they texted us three letters and nothing else.</p>
+        <div class="dleg">
+          <div><b>What brought you to it?</b><code>P</code> the skill · <code>W</code> people or place · <code>M</code> my own idea</div>
+          <div><b>What happened?</b><code>D</code> did it · <code>H</code> partly · <code>N</code> didn't</div>
+          <div><b>How did it feel?</b><code>G</code> good · <code>F</code> okay · <code>B</code> bad</div>
+        </div>
+        <div class="diary-wrap"><div class="diary">
+          <span></span><span class="dh">Thu</span><span class="dh">Fri</span><span class="dh">Sat</span><span class="dh">Sun</span><span class="dh">Mon</span><span class="dh">Tue</span>
+          <span class="nm">Kavya</span><span class="dc">PDG</span><span class="dc">PDG</span><span class="dc off">not used</span><span class="dc">WHG</span><span class="dc f">PHF</span><span class="dc">PDG</span>
+          <span class="nm">Aarul</span><span class="dc off">not used</span><span class="dc">WDG</span><span class="dc">WDG</span><span class="dc">PWHG</span><span class="dc off">not used</span><span class="dc">PWDG</span>
+        </div></div>
+        <div class="stats">
+          <div class="stat"><div class="n"><span class="count" data-to="9">9</span></div><p>uses across 6 days</p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="8">8</span>/9</div><p>felt good afterwards</p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="0">0</span></div><p>felt bad</p></div>
+        </div>
+        <div class="ins">
+          <p class="pq">“I felt more in control of how I was using AI. It felt like a handicap because my usual AI functions were gone, but it pushed me to do things by myself.”<cite>Aarul, diary study</cite></p>
+          <p class="pq">“I'm still using the skill. It starts asking questions around the problem, which helps me learn more.”<cite>Kavya, diary study</cite></p>
+        </div>
+        <p class="note"><b>What changed:</b> both students moved from relying on AI for answers to using it as a tool for thinking.</p>
       </div>
 
       <div class="cs-sec" id="s-ethics" data-toc="Nudge or push?">
-        <span class="lbl">Is this a nudge or a push?</span>
-        <p>Through Eyal's Manipulation Matrix, it lands as a Facilitator: we'd use it ourselves, and it helps students keep ownership of their ideas. But only while students stay in control, and testing showed how fragile that is. We designed around faculty rather than for them; helping students use AI as a thinking partner gives faculty what they want.</p>
-        <p class="note"><b>How we used AI:</b> transcribing interviews, organising synthesis and generating prototype code under our direction. Not for ideation or designing the interventions.</p>
-        <div class="tbl-wrap"><table><thead><tr><th>What we want to see</th><th>How we'd measure it</th></tr></thead><tbody>
-          <tr><td class="k">Students push through roadblocks longer</td><td>Time between getting stuck and asking for an answer</td></tr>
-          <tr><td class="k">AI becomes a second step</td><td>Share of sessions where the student's attempt comes first</td></tr>
-          <tr><td class="k">Groups think together</td><td>Contributions per teammate in the plugin</td></tr>
-          <tr><td class="k">Thinking first becomes a habit</td><td>Repeat, self-prompted use over weeks</td></tr>
-        </tbody></table></div>
+        <div class="ethic">
+          <div class="txt">
+            <span class="lbl">Is this a nudge or a push?</span>
+            <h2>A facilitator, as long as students stay in control.</h2>
+            <p>It doesn't remove AI or block anything. It lowers the effort of starting to think, and the choice stays with the student.</p>
+            <p class="note"><b>How we used AI:</b> transcribing interviews, organising synthesis, writing prototype code and developing the skill. Not for ideation or designing the interventions.</p>
+          </div>
+          <div class="mx" role="img" aria-label="Eyal's Manipulation Matrix: Second Thought sits in the Facilitator quadrant, because it improves the user's life and we would use it ourselves.">
+            <span class="ya">Improves the user's life? ↑ yes</span>
+            <div class="q"><b>Peddler</b>Improves it, but we wouldn't use it</div>
+            <div class="q on"><i></i><b>Facilitator</b>Improves it, and we'd use it ourselves</div>
+            <div class="q"><b>Dealer</b>Neither</div>
+            <div class="q"><b>Entertainer</b>We'd use it, but it doesn't improve it</div>
+            <span></span><span class="xa">Would we use it ourselves? yes →</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="cs-sec" id="s-impact" data-toc="Impact">
+        <span class="lbl">The impact we're aiming for</span>
+        <h2>Thinking first, by default.</h2>
+        <div class="impact">
+          <div class="im"><span class="n">1</span><p>Students push through roadblocks longer instead of handing the thinking over straight away.</p><small><b>Measured by</b>Time between getting stuck and asking for an answer</small></div>
+          <div class="im"><span class="n">2</span><p>AI becomes a second step in the thinking process, not the first response to difficulty.</p><small><b>Measured by</b>Share of sessions where the student's attempt comes first</small></div>
+          <div class="im"><span class="n">3</span><p>Groups share and build on each other's thinking instead of each using AI alone.</p><small><b>Measured by</b>Contributions per teammate in the plugin</small></div>
+          <div class="im"><span class="n">4</span><p>With repeated use, thinking independently becomes the default response to getting stuck.</p><small><b>Measured by</b>Repeat, self-prompted use over weeks</small></div>
+        </div>
+        <p class="sub">What comes next</p>
+        <div class="ins">
+          <div class="card"><span class="num">01</span><h3>A skill students can shape</h3><p>Let students define how they want to think and how much support they get, based on the way they like to work.</p></div>
+          <div class="card"><span class="num">02</span><h3>Beyond FigJam</h3><p>Bring the group plugin to other shared workspaces, and use the AI's existing memory and context.</p></div>
+        </div>
       </div>
 
       <div class="cs-sec" id="s-look" data-toc="Looking back">
         <span class="lbl">Looking back</span>
         <h2>We set out to restore ownership, and took some away.</h2>
-        <p>We left autonomy out at first: no one forced students to use AI, so we assumed they had it. But autonomy is the choice feeling like your own. Our tools kept steering students toward what we saw as the right way to work. One tester called the skill too controlling.</p>
+        <p>We left autonomy out at first: no one forced students to use AI, so we assumed they had it. But our tools kept steering students toward what we saw as the right way to work, and one tester called the skill too controlling.</p>
         <div class="look">
           <div class="card"><span class="lbl">What surprised me</span><p>How social AI use is. Peer pressure mattered as much as time and effort.</p></div>
           <div class="card"><span class="lbl">With more time</span><p>Build autonomy in: skip questions, get a direct answer, stop or redirect the flow. Take the plugin beyond FigJam.</p></div>
