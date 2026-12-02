@@ -503,12 +503,32 @@ td.k{font-weight:600}
 /* ---------- second thought: visual-first case study ---------- */
 .cap{font-size:var(--fs-small);color:var(--muted);max-width:64ch}
 .sub{font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500}
-.st-hero{position:relative;margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(56px,7vw,84px) clamp(20px,4vw,48px) clamp(24px,3vw,40px);display:grid;place-items:center;overflow:hidden}
-.st-hero img{width:min(600px,74%);height:auto;display:block}
-.sbub{position:absolute;max-width:min(300px,40%);padding:12px 16px;border-radius:18px;background:var(--paper);border:1px solid var(--line);font-size:var(--fs-small);line-height:1.45;color:var(--text);box-shadow:0 14px 26px -18px var(--shadow)}
-.sbub b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500;margin-bottom:2px}
-.sbub.me{top:clamp(16px,3vw,32px);right:clamp(16px,6vw,80px);border-bottom-right-radius:4px;background:var(--text);color:var(--bg);border-color:var(--text)}
-.sbub.ai{bottom:clamp(16px,4vw,48px);left:clamp(16px,4vw,48px);border-bottom-left-radius:4px}
+.st-hero{margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.85fr);align-items:center;gap:clamp(20px,3vw,40px);overflow:hidden}
+.st-hero > img{width:100%;max-width:600px;height:auto;display:block;justify-self:center}
+.st-chat{display:flex;flex-direction:column;height:clamp(320px,30vw,380px);border-radius:20px;background:color-mix(in srgb,var(--paper) 55%,transparent);border:1px solid var(--edge);overflow:hidden}
+.st-chat > span{padding:10px 16px;border-bottom:1px solid var(--edge);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--text-muted)}
+.st-log{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:10px;padding:16px;overflow:hidden;transition:opacity .5s;-webkit-mask-image:linear-gradient(transparent,#000 48px);mask-image:linear-gradient(transparent,#000 48px)}
+.st-log.out{opacity:0}
+.st-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:var(--fs-small);line-height:1.45;animation:stIn .45s cubic-bezier(.2,.8,.2,1) both}
+.st-msg.me{align-self:flex-end;background:var(--text);color:var(--bg);border-bottom-right-radius:4px}
+.st-msg.ai{align-self:flex-start;background:var(--paper);color:var(--text);border:1px solid var(--line);border-bottom-left-radius:4px}
+.st-msg.ai b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500;margin-bottom:2px}
+.st-msg.me.typing::after{content:"";display:inline-block;width:1.5px;height:1em;margin-left:2px;vertical-align:-2px;background:currentColor;animation:blink .8s steps(1) infinite}
+.st-chips{align-self:flex-start;display:flex;flex-wrap:wrap;gap:6px}
+.st-chips i{font-style:normal;font-size:var(--fs-xs);padding:.4em .85em;border-radius:99px;border:1px solid var(--orange);color:var(--orange-text);background:var(--paper);animation:stIn .4s cubic-bezier(.2,.8,.2,1) both;transition:background .3s,color .3s,transform .3s}
+.st-chips i:nth-child(2){animation-delay:.12s}.st-chips i:nth-child(3){animation-delay:.24s}
+.st-chips i.pick{background:var(--accent);color:var(--on-accent);transform:scale(1.06)}
+.st-dots{align-self:flex-start;display:flex;gap:4px;padding:13px 14px;border-radius:16px;border-bottom-left-radius:4px;background:var(--paper);border:1px solid var(--line);animation:stIn .3s both}
+.st-dots i{width:6px;height:6px;border-radius:50%;background:var(--text-faint);animation:stDot 1s infinite}
+.st-dots i:nth-child(2){animation-delay:.15s}.st-dots i:nth-child(3){animation-delay:.3s}
+.st-steps{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.5vw,16px)}
+.st-steps li{display:grid;gap:8px;font-size:var(--fs-xs);color:var(--text-muted);transition:color .3s}
+.st-steps li::before{content:"";height:3px;border-radius:2px;background:linear-gradient(var(--accent),var(--accent)) no-repeat 0 0/0% 100%,color-mix(in srgb,var(--text) 12%,transparent);transition:background-size .6s ease}
+.st-steps li b{font-family:var(--f-mono);font-weight:400;color:inherit;margin-right:6px}
+.st-steps li.on,.st-steps li.done{color:var(--text)}
+.st-steps li.on::before,.st-steps li.done::before{background-size:100% 100%,auto}
+@keyframes stIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes stDot{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
 .scen{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.7fr);gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(24px,4vw,44px);border-radius:24px;background:var(--paper);border:1px solid var(--line);margin:0}
 .scen blockquote{margin:0;font-family:var(--f-body);font-size:var(--fs-lead);line-height:1.65;color:var(--text)}
 .scen blockquote span{display:block;font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500;margin-bottom:10px}
@@ -605,17 +625,17 @@ td.k{font-weight:600}
 .im small{font-size:var(--fs-small);color:var(--muted);line-height:1.45}
 .im small b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500}
 @media (max-width:900px){
+  .st-hero{grid-template-columns:1fr}
+  .st-hero > img{max-width:460px}
   .scen,.who{grid-template-columns:1fr}
   .scen img{max-width:160px}
   .funnel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
   .fboard{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .st-hero{padding-top:20px;gap:10px}
-  .st-hero img{width:100%}
-  .sbub{position:static;max-width:none}
-  .sbub.me{justify-self:end;margin-left:20%}
-  .sbub.ai{justify-self:start;margin-right:16%}
+  .st-hero{grid-template-columns:1fr}
+  .st-chat{height:300px}
+  .st-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}
   .moment{grid-template-columns:1fr}
   .moment .ar{rotate:90deg}
   .arrows li{grid-template-columns:1fr;gap:4px}
@@ -1114,8 +1134,23 @@ td.k{font-weight:600}
   </div>
   <div class="wrap"><figure class="st-hero">
     <img src="img/st-laptop.webp" width="900" height="541" alt="Line illustration of a student lying on her stomach, typing on a laptop">
-    <p class="sbub me">Heyy can you give me some ideas for this?</p>
-    <p class="sbub ai"><b>Second Thought</b>I get that you want this done quickly, but let's use a couple of minutes to sharpen your own thinking first.</p>
+    <div class="st-chat" aria-label="Example conversation with the Second Thought skill">
+      <span>claude · assignment help skill</span>
+      <div class="st-log" id="stLog">
+        <p class="st-msg me">Heyy can you give me some ideas for this?</p>
+        <p class="st-msg ai"><b>Second Thought</b>I get that you want this done quickly, but let's spend two minutes on your thinking first.</p>
+        <p class="st-msg ai"><b>Second Thought</b>Where would you start?</p>
+        <div class="st-chips"><i>The user</i><i class="pick">The problem</i><i>Not sure yet</i></div>
+        <p class="st-msg me">Maybe the booking flow hides the price?</p>
+        <p class="st-msg ai"><b>Second Thought</b>Good start. Why would that matter to the person booking?</p>
+      </div>
+    </div>
+    <ol class="st-steps" id="stSteps">
+      <li class="done"><span><b>01</b>Stuck, she asks AI</span></li>
+      <li class="done"><span><b>02</b>The skill steps in</span></li>
+      <li class="done"><span><b>03</b>A quick first attempt</span></li>
+      <li class="done"><span><b>04</b>The idea stays hers</span></li>
+    </ol>
   </figure></div>
   <div class="wrap cs-body">
     <aside class="toc"><div class="eyebrow">On this page</div><ul></ul></aside>
@@ -1510,5 +1545,34 @@ route();
       f.querySelectorAll('.fs').forEach(s=>{const t=s.getBoundingClientRect().top;s.classList.toggle('on',t+18<mid);if(t<innerHeight*.9)s.classList.add('in')});});}
   const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(upd,60)); upd();
+})();
+
+// second thought hero: a looping chat that tells the project in four beats
+(function(){
+  const log=document.getElementById('stLog'), steps=document.getElementById('stSteps');
+  if(!log||!steps||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const li=[...steps.children];
+  let run=0, visible=false;
+  const wait=(ms,id)=>new Promise((res,rej)=>setTimeout(()=>id===run?res():rej(),ms));
+  const add=(html,cls)=>{const e=document.createElement(cls==='st-chips'?'div':'p');e.className=cls;e.innerHTML=html;log.append(e);return e};
+  const step=n=>li.forEach((l,i)=>{l.classList.toggle('done',i<n);l.classList.toggle('on',i===n)});
+  async function type(text,id){const e=add('','st-msg me typing');for(const ch of text){e.textContent+=ch;await wait(32,id)}e.classList.remove('typing');}
+  async function ai(text,id,think=1000){const d=add('<i></i><i></i><i></i>','st-dots');await wait(think,id);d.remove();add('<b>Second Thought</b>'+text,'st-msg ai');}
+  async function play(id){
+    log.classList.remove('out'); log.innerHTML=''; step(0);
+    await wait(500,id); await type('Heyy can you give me some ideas for this?',id); await wait(700,id);
+    step(1); await ai("I get that you want this done quickly, but let's spend two minutes on your thinking first.",id,1200); await wait(1800,id);
+    step(2); await ai('Where would you start?',id,800);
+    const c=add('<i>The user</i><i>The problem</i><i>Not sure yet</i>','st-chips'); await wait(1300,id);
+    c.children[1].classList.add('pick'); await wait(900,id);
+    await type('Maybe the booking flow hides the price?',id); await wait(700,id);
+    step(3); await ai('Good start. Why would that matter to the person booking?',id,1000); await wait(3400,id);
+    log.classList.add('out'); await wait(600,id);
+  }
+  async function loop(){const id=++run;try{while(true)await play(id)}catch(e){}}
+  let inView=false;
+  const sync=()=>{const on=inView&&!document.hidden;if(on&&!visible){visible=true;loop()}else if(!on&&visible){visible=false;run++}};
+  new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;sync()})).observe(log);
+  document.addEventListener('visibilitychange',sync);
 })();
 </script>
