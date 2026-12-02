@@ -560,20 +560,24 @@ td.k{font-weight:600}
 .sol .no{font-family:var(--f-display);font-weight:700;font-size:var(--fs-display);line-height:.9;color:var(--orange)}
 .sol .shd h3{font-size:var(--fs-h2);max-width:22ch;margin-top:8px}
 .sol .shd p{margin-top:12px;max-width:60ch;color:var(--muted)}
-.journey{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:j;position:relative}
-.journey::before{content:"";position:absolute;left:17px;right:8%;top:17px;border-top:1.5px dashed var(--edge)}
-.journey li{counter-increment:j;display:grid;gap:8px;align-content:start;font-size:var(--fs-small);line-height:1.4;position:relative}
-.journey li::before{content:counter(j,decimal-leading-zero);font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--accent);width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);display:grid;place-items:center;background:var(--bg);position:relative}
-.journey li.key::before{background:var(--accent);color:var(--on-accent)}
-.journey b{font-weight:600;color:var(--text)}
-.journey span{color:var(--muted)}
-.panel{border-radius:24px;background:var(--wash);padding:clamp(18px,4vw,44px);display:grid;gap:clamp(14px,2vw,22px)}
 .shot{margin:0;display:grid;gap:10px;align-content:start;min-width:0}
 .shot img{width:100%;height:auto;display:block;border-radius:14px;box-shadow:0 0 0 1px var(--line),0 18px 30px -22px var(--shadow)}
 .shot figcaption{font-size:var(--fs-small);color:var(--text-muted)}
-.panel.sk{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
-.panel.sk .stack{display:grid;gap:clamp(14px,2vw,22px)}
-.panel.pl .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,2vw,22px);max-width:760px;justify-self:center;width:100%}
+.flow{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:clamp(36px,5vw,64px)}
+.flow::before{content:"";position:absolute;z-index:0;left:17px;top:18px;bottom:18px;border-left:1.5px dashed var(--edge)}
+.flow::after{content:"";position:absolute;z-index:0;left:16px;top:18px;width:3px;border-radius:2px;background:var(--accent);height:calc((100% - 36px) * var(--prog,0))}
+.fs{position:relative;display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(20px,4vw,48px);align-items:start;padding-left:60px}
+.fs.noimg{grid-template-columns:minmax(0,1fr)}
+.fs-n{position:absolute;left:0;top:0;z-index:1;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--accent);background:var(--bg);color:var(--accent);display:grid;place-items:center;font-family:var(--f-mono);font-size:var(--fs-xs);transition:background .3s,color .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.fs.on .fs-n{background:var(--accent);color:var(--on-accent);transform:scale(1.08)}
+.fs-t{position:sticky;top:110px;display:grid;gap:8px;padding-top:5px}
+.fs-t h4{font-size:var(--fs-h3);letter-spacing:-.01em}
+.fs-t p{color:var(--muted);max-width:38ch}
+.fs.key .fs-t h4::after{content:"trigger";margin-left:10px;vertical-align:3px;font-family:var(--f-body);font-size:var(--fs-xs);font-weight:500;padding:.1em .6em;border-radius:99px;background:var(--wash);color:var(--text)}
+.fs-m{border-radius:20px;background:var(--wash);padding:clamp(14px,2.5vw,28px);display:grid;gap:clamp(12px,2vw,18px)}
+.fs-m .shot.tall img{max-width:380px;margin-inline:auto}
+.flow.anim .fs{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.flow.anim .fs.in{opacity:1;transform:none}
 .rew{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .rew .card p.big{font-family:var(--f-body);font-size:var(--fs-lead);color:var(--text);line-height:1.35}
 .rblock{display:grid;gap:14px}
@@ -592,17 +596,6 @@ td.k{font-weight:600}
 .yes li::before{content:"✓";color:var(--text-muted)}
 .no li::before{content:"✕";color:var(--orange-text)}
 .chg li::before{content:"→";color:var(--text)}
-.dleg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-.dleg div{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--paper);font-size:var(--fs-small);color:var(--muted);line-height:1.5}
-.dleg b{display:block;color:var(--text);font-weight:600;margin-bottom:4px}
-.dleg code{font-family:var(--f-mono);color:var(--accent);font-weight:600}
-.diary-wrap{overflow-x:auto;padding:clamp(16px,3vw,28px);border-radius:24px;background:var(--paper);border:1px solid var(--line)}
-.diary{display:grid;grid-template-columns:72px repeat(6,minmax(64px,1fr));gap:8px;min-width:520px;align-items:center}
-.diary .dh{font-family:var(--f-mono);font-size:var(--fs-xs);color:var(--muted);text-align:center}
-.diary .nm{font-family:var(--f-display);font-weight:600;font-size:var(--fs-small)}
-.dc{padding:14px 4px;border-radius:12px;background:var(--wash);text-align:center;font-family:var(--f-mono);font-weight:600;font-size:var(--fs-small);letter-spacing:.06em;color:var(--text)}
-.dc.f{background:color-mix(in srgb,var(--wash) 35%,var(--bg));border:1px solid var(--edge)}
-.dc.off{background:transparent;border:1px dashed var(--line);color:var(--text-faint);font-weight:400;font-size:var(--fs-xs);letter-spacing:0}
 .ethic{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .ethic .txt{display:grid;gap:16px}
 .ethic .txt h2{font-size:var(--fs-h2);max-width:20ch}
@@ -625,8 +618,6 @@ td.k{font-weight:600}
   .scen,.who,.ethic{grid-template-columns:1fr}
   .scen img{max-width:160px}
   .funnel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
-  .journey{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}
-  .journey::before{display:none}
   .rflow{grid-template-columns:1fr}
   .rflow > .ar{rotate:90deg}
   .fboard{grid-template-columns:1fr}
@@ -641,14 +632,15 @@ td.k{font-weight:600}
   .moment .ar{rotate:90deg}
   .arrows li{grid-template-columns:1fr;gap:4px}
   .arrows li i{text-align:left;rotate:90deg;width:1em}
-  .funnel,.journey{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .funnel{grid-template-columns:repeat(2,minmax(0,1fr))}
   .venn{flex-direction:column}
   .venn .c{width:84%;padding:0 14%}
   .venn .c div{max-width:none}
   .venn .a{margin:0 0 -26% 0;justify-items:center;text-align:center;align-content:start;padding-top:16%}
   .venn .b{justify-items:center;text-align:center;align-content:end;padding-bottom:16%}
   .venn .mid{width:60%}
-  .panel.sk,.rew,.dleg{grid-template-columns:1fr}
+  .fs{grid-template-columns:1fr;padding-left:52px}
+  .fs-t{position:static}
   .im{grid-template-columns:40px minmax(0,1fr)}
   .im small{grid-column:2}
   .lk + .lk{margin-left:-6px}
@@ -1159,23 +1151,6 @@ td.k{font-weight:600}
         <p class="cap">College AI policy covers what students declare after they submit. Nothing covers these two minutes before.</p>
       </div>
 
-      <div class="cs-sec" id="s-system" data-toc="The system">
-        <span class="lbl">Who shapes that moment</span>
-        <h2>Four players, pulling in different directions.</h2>
-        <div class="players">
-          <div class="card"><span class="num">wants</span><h3>The student</h3><p>Work that's finished and feels like their own thinking</p></div>
-          <div class="card"><span class="num">wants</span><h3>Group mates</h3><p>To move fast, setting a pace others feel they must match</p></div>
-          <div class="card"><span class="num">wants</span><h3>Faculty</h3><p>Evidence of thinking, while setting stacked deadlines</p></div>
-          <div class="card"><span class="num">offers</span><h3>The AI tool</h3><p>An answer that's good enough, instantly, at no visible cost</p></div>
-        </div>
-        <p class="sub">What already exists, and why it doesn't help</p>
-        <ul class="arrows">
-          <li><b>AI policy</b><i aria-hidden="true">→</i><span>Only covers what's declared after submission</span></li>
-          <li><b>Long, open-ended briefs</b><i aria-hidden="true">→</i><span>"Something is better than nothing"</span></li>
-          <li><b>Stacked deadlines</b><i aria-hidden="true">→</i><span>Fear of losing grades beats wanting to think</span></li>
-        </ul>
-      </div>
-
       <div class="cs-sec" id="s-research" data-toc="Research">
         <span class="lbl">Research</span>
         <h2>We thought it was laziness. It was the group.</h2>
@@ -1261,40 +1236,26 @@ td.k{font-weight:600}
 
         <div class="sol">
           <div class="shd"><span class="no">01</span><div><span class="lbl">The skill · solo work, inside Claude</span><h3>Ask AI to do it for you, and it asks you first.</h3><p>Paste an assignment or say "do this for me", and the skill switches into a questioning mode. Quick choices get a first thought down; then it builds on it and pushes back.</p></div></div>
-          <ol class="journey">
-            <li><b>Assignment</b><span>A task arrives</span></li>
-            <li><b>Roadblock</b><span>The student gets stuck</span></li>
-            <li class="key"><b>Reaches for AI</b><span>The skill wakes up</span></li>
-            <li><b>Quick first attempt</b><span>Multiple choice, short inputs</span></li>
-            <li><b>Develop &amp; challenge</b><span>AI builds on it and pushes back</span></li>
-            <li><b>Finds a direction</b><span>The student decides</span></li>
+          <ol class="flow">
+            <li class="fs"><span class="fs-n">01</span><div class="fs-t"><h4>An assignment arrives</h4><p>A brief with grading criteria. Ours rewarded reasoning that shows up before AI does.</p></div><div class="fs-m"><figure class="shot tall"><img src="img/st-brief1.webp" width="760" height="821" loading="lazy" alt="Test brief: critique a product, service or experience, with an assessment table where independent reasoning is 10%"><figcaption>The test brief we used: critique a product in 500 words.</figcaption></figure></div></li>
+            <li class="fs noimg"><span class="fs-n">02</span><div class="fs-t"><h4>A roadblock</h4><p>The student gets stuck, the deadline feels close, and they open Claude.</p></div></li>
+            <li class="fs key"><span class="fs-n">03</span><div class="fs-t"><h4>The skill wakes up</h4><p>"Do this for me" triggers it. It says why it won't just answer, then asks a few quick things first.</p></div><div class="fs-m"><figure class="shot tall"><img src="img/st-sk1.webp" width="624" height="780" loading="lazy" alt="Claude chat: the student types 'do this for me', the skill loads and replies that they should spend a couple of minutes sharpening their own thinking first"></figure></div></li>
+            <li class="fs"><span class="fs-n">04</span><div class="fs-t"><h4>A quick first attempt</h4><p>One-tap choices get a first thought down, so there's never a blank page.</p></div><div class="fs-m"><figure class="shot"><img src="img/st-sk2.webp" width="628" height="303" loading="lazy" alt="A multiple-choice question: how deep do you want to go on this one"></figure></div></li>
+            <li class="fs"><span class="fs-n">05</span><div class="fs-t"><h4>Develop &amp; challenge</h4><p>The AI builds on their idea, pushes back, and sends them to check with classmates.</p></div><div class="fs-m"><figure class="shot"><img src="img/st-sk3.webp" width="613" height="546" loading="lazy" alt="Claude suggests checking how a couple of batchmates are tackling the assignment, then asks for the second problem"></figure><figure class="shot"><img src="img/st-sk4.webp" width="608" height="351" loading="lazy" alt="Claude gives the student a team question to take back to classmates"></figure></div></li>
+            <li class="fs"><span class="fs-n">06</span><div class="fs-t"><h4>Find a direction</h4><p>The student decides when they're ready. The AI never makes that call for them.</p></div><div class="fs-m"><figure class="shot"><img src="img/st-sk5.webp" width="631" height="260" loading="lazy" alt="A choice: I have a direction now, or keep going"></figure></div></li>
           </ol>
-          <div class="panel sk">
-            <figure class="shot"><img src="img/st-sk1.webp" width="624" height="780" loading="lazy" alt="Claude chat: the student types 'do this for me', the skill loads and replies that they should spend a couple of minutes sharpening their own thinking first, then asks about time, depth and solo or team"><figcaption>"Do this for me" becomes a couple of minutes of their own thinking first.</figcaption></figure>
-            <div class="stack">
-              <figure class="shot"><img src="img/st-sk2.webp" width="628" height="303" loading="lazy" alt="A multiple-choice question: how deep do you want to go on this one, from just get it done to want it strong"><figcaption>One tap to calibrate how deep to go.</figcaption></figure>
-              <figure class="shot"><img src="img/st-sk3.webp" width="613" height="546" loading="lazy" alt="Claude suggests checking how a couple of batchmates are tackling the assignment, then asks for the second problem the student noticed"><figcaption>A nudge to check in with classmates, then back to their own idea.</figcaption></figure>
-            </div>
-          </div>
         </div>
 
         <div class="sol">
           <div class="shd"><span class="no">02</span><div><span class="lbl">The plugin · group work, inside FigJam</span><h3>When the group is stuck, everyone gets a turn.</h3><p>One teammate turns it on. Everyone checks in, then answers focused questions round by round, while a summary builds up on the board.</p></div></div>
-          <ol class="journey">
-            <li><b>Roadblock</b><span>The group gets stuck</span></li>
-            <li class="key"><b>Turned on</b><span>One member starts it</span></li>
-            <li><b>Check in</b><span>Stuck, frustrated, thinking, or just slow</span></li>
-            <li><b>Focused questions</b><span>Prompts and cues, no answers</span></li>
-            <li><b>Visible to all</b><span>Everyone sees the conversation</span></li>
-            <li><b>A direction</b><span>Built from their own discussion</span></li>
+          <ol class="flow">
+            <li class="fs"><span class="fs-n">01</span><div class="fs-t"><h4>The group gets stuck</h4><p>A shared task on a FigJam board, and nobody knows what to do next.</p></div><div class="fs-m"><figure class="shot tall"><img src="img/st-brief2.webp" width="760" height="822" loading="lazy" alt="Test brief: review interview excerpts from 5 participants and develop 2 insights, with an assessment table"><figcaption>The test task: turn interview excerpts into insights.</figcaption></figure></div></li>
+            <li class="fs key noimg"><span class="fs-n">02</span><div class="fs-t"><h4>One member turns it on</h4><p>Anyone in the team can start it, right inside the board they already share.</p></div></li>
+            <li class="fs"><span class="fs-n">03</span><div class="fs-t"><h4>Everyone checks in</h4><p>Stuck, frustrated, thinking, or just slow. Choosing counts as your turn.</p></div><div class="fs-m"><figure class="shot tall"><img src="img/st-pl1.webp" width="600" height="814" loading="lazy" alt="Round 1: each teammate shares how they're doing"></figure></div></li>
+            <li class="fs"><span class="fs-n">04</span><div class="fs-t"><h4>Focused questions</h4><p>Built from what's on the board. Prompts and cues, never answers.</p></div><div class="fs-m"><figure class="shot tall"><img src="img/st-pl2.webp" width="600" height="814" loading="lazy" alt="Round 2: the plugin notices two teammates are stuck on the navigation and asks which screen they keep going back to"></figure></div></li>
+            <li class="fs"><span class="fs-n">05</span><div class="fs-t"><h4>Visible to all</h4><p>Each round lands on the board as a sticky, so everyone sees the thinking.</p></div><div class="fs-m"><figure class="shot"><img src="img/st-pl3.webp" width="1100" height="675" loading="lazy" alt="FigJam board with the plugin open beside a pink sticky note holding the latest question"></figure></div></li>
+            <li class="fs noimg"><span class="fs-n">06</span><div class="fs-t"><h4>A direction</h4><p>After five rounds, a summary built from the group's own discussion.</p></div></li>
           </ol>
-          <div class="panel pl">
-            <figure class="shot"><img src="img/st-pl3.webp" width="1100" height="675" loading="lazy" alt="FigJam board with the Duck Check-In plugin open in round 4, beside a pink sticky note on the board holding the latest question"><figcaption>The question lands on the board as a sticky, so the thinking stays where the group works.</figcaption></figure>
-            <div class="duo">
-              <figure class="shot"><img src="img/st-pl1.webp" width="600" height="814" loading="lazy" alt="Round 1: each teammate shares how they're doing: stuck, fine but slow, thinking"><figcaption>Round 1: everyone says how they're doing.</figcaption></figure>
-              <figure class="shot"><img src="img/st-pl2.webp" width="600" height="814" loading="lazy" alt="Round 2: the plugin notices two teammates are stuck on the navigation and asks which screen they keep going back to"><figcaption>Round 2: questions built from what's on the board.</figcaption></figure>
-            </div>
-          </div>
         </div>
 
         <div class="rew">
@@ -1328,32 +1289,6 @@ td.k{font-weight:600}
           </div>
         </div>
         <p class="note"><b>Small moment:</b> asking "how much mental capacity do you have?" felt pointless. Students only reach for AI when capacity is already low.</p>
-      </div>
-
-      <div class="cs-sec" id="s-diary" data-toc="A week later">
-        <span class="lbl">A week in real life</span>
-        <h2>Then two students kept it for a week.</h2>
-        <p>The skill lived in their own Claude account. After each use, they texted us three letters and nothing else.</p>
-        <div class="dleg">
-          <div><b>What brought you to it?</b><code>P</code> the skill · <code>W</code> people or place · <code>M</code> my own idea</div>
-          <div><b>What happened?</b><code>D</code> did it · <code>H</code> partly · <code>N</code> didn't</div>
-          <div><b>How did it feel?</b><code>G</code> good · <code>F</code> okay · <code>B</code> bad</div>
-        </div>
-        <div class="diary-wrap"><div class="diary">
-          <span></span><span class="dh">Thu</span><span class="dh">Fri</span><span class="dh">Sat</span><span class="dh">Sun</span><span class="dh">Mon</span><span class="dh">Tue</span>
-          <span class="nm">Kavya</span><span class="dc">PDG</span><span class="dc">PDG</span><span class="dc off">not used</span><span class="dc">WHG</span><span class="dc f">PHF</span><span class="dc">PDG</span>
-          <span class="nm">Aarul</span><span class="dc off">not used</span><span class="dc">WDG</span><span class="dc">WDG</span><span class="dc">PWHG</span><span class="dc off">not used</span><span class="dc">PWDG</span>
-        </div></div>
-        <div class="stats">
-          <div class="stat"><div class="n"><span class="count" data-to="9">9</span></div><p>uses across 6 days</p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="8">8</span>/9</div><p>felt good afterwards</p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="0">0</span></div><p>felt bad</p></div>
-        </div>
-        <div class="ins">
-          <p class="pq">“I felt more in control of how I was using AI. It felt like a handicap because my usual AI functions were gone, but it pushed me to do things by myself.”<cite>Aarul, diary study</cite></p>
-          <p class="pq">“I'm still using the skill. It starts asking questions around the problem, which helps me learn more.”<cite>Kavya, diary study</cite></p>
-        </div>
-        <p class="note"><b>What changed:</b> both students moved from relying on AI for answers to using it as a tool for thinking.</p>
       </div>
 
       <div class="cs-sec" id="s-ethics" data-toc="Nudge or push?">
@@ -1592,4 +1527,19 @@ document.getElementById('copyMail').addEventListener('click',e=>{
 });
 
 route();
+
+// step flows: reveal on scroll, fill the line, light up passed steps
+(function(){
+  const flows=[...document.querySelectorAll('.flow')]; if(!flows.length) return;
+  flows.forEach(f=>f.classList.add('anim'));
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+  flows.forEach(f=>f.querySelectorAll('.fs').forEach(s=>io.observe(s)));
+  let tick=false;
+  function upd(){tick=false;const mid=innerHeight*.55;
+    flows.forEach(f=>{const r=f.getBoundingClientRect(); if(!r.height) return;
+      f.style.setProperty('--prog',Math.max(0,Math.min(1,(mid-r.top-18)/(r.height-36))).toFixed(3));
+      f.querySelectorAll('.fs').forEach(s=>{const t=s.getBoundingClientRect().top;s.classList.toggle('on',t+18<mid);if(t<innerHeight*.9)s.classList.add('in')});});}
+  const req=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
+  addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(upd,60)); upd();
+})();
 </script>
