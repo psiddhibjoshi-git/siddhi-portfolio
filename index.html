@@ -379,20 +379,21 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .back:hover .arr{transform:translateX(-4px)}
 .cs-head h1{font-size:var(--fs-display);margin-top:12px;line-height:1.08}
 .cs-head .tagline{font-family:var(--f-body);font-size:var(--fs-lead);color:var(--text);margin-top:8px;max-width:52ch;line-height:1.45}
-.tldr{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 20px;border-radius:14px;background:var(--wash);border:1px solid var(--edge);max-width:880px;font-size:var(--fs-body);line-height:1.55}
+.tldr{margin-top:22px;display:grid;grid-template-columns:auto 1fr;gap:16px;padding:16px 20px;border-radius:14px;background:var(--wash);border:1px solid var(--edge);font-size:var(--fs-body);line-height:1.55}
 .tldr b{font-size:var(--fs-xs);letter-spacing:.14em;color:var(--text);padding-top:.25em}
 .cs-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
 .cs-meta dt{font-family:var(--f-display);font-size:var(--fs-small);color:var(--orange-text);font-weight:500;margin-bottom:4px}
-.cs-meta dd{margin:0;font-size:var(--fs-small);color:var(--text-muted)}
+.cs-meta dd{line-height:1.55;margin:0;font-size:var(--fs-small);color:var(--text-muted)}
 .cs-hero{min-height:clamp(240px,40vw,480px);margin-top:10px}
 .cs-body{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(30px,5vw,70px);padding-block:50px 40px;align-items:start}
-.toc{position:sticky;top:96px;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 12px 16px 16px}
+.toc{position:sticky;top:110px;align-self:start}
+.toc .eyebrow{display:none}
 .toc .eyebrow::before{display:none}
-.toc ul{list-style:none;margin:12px 0 0;padding:0 0 0 0;position:relative;border-left:1px solid var(--line)}
-.toc li button{display:block;width:100%;text-align:left;background:none;border:0;padding:.38em 0 .38em 14px;font-size:var(--fs-small);color:var(--muted);cursor:pointer;transition:color .2s,padding .2s}
-.toc li button:hover{color:var(--ink);padding-left:18px}
-.toc li button.on{color:var(--ink);font-weight:600}
-.toc .ind{position:absolute;left:-1.5px;width:2px;background:var(--accent);transition:top .35s cubic-bezier(.6,0,.2,1),height .35s;top:0;height:0}
+.toc ul{list-style:none;margin:0;padding:0;position:relative;display:grid;gap:2px}
+.toc li button{display:block;width:100%;text-align:left;background:none;border:0;padding:.3em 0;font-size:var(--fs-small);color:var(--text-muted);cursor:pointer;transition:color .2s,transform .25s cubic-bezier(.3,1.5,.5,1)}
+.toc li button:hover{color:var(--text);transform:translateX(3px)}
+.toc li button.on{color:var(--orange-text);font-weight:500}
+.toc .ind{display:none;position:absolute;left:-1.5px;width:2px;background:var(--accent);transition:top .35s cubic-bezier(.6,0,.2,1),height .35s;top:0;height:0}
 .cs-main{min-width:0;display:grid;gap:clamp(64px,8vw,100px)}
 .cs-sec{scroll-margin-top:90px;display:grid;gap:20px}
 .cs-sec > h2{font-size:var(--fs-h2);max-width:24ch}
@@ -651,7 +652,7 @@ td.k{font-weight:600}
           <p class="typed" data-text="an AI that asks before it answers." aria-hidden="true"></p>
         </div>
         <div class="proj-info">
-          <p class="line">Making AI the second step in a student's thinking, not the first.</p>
+          <p class="line">Making AI the second step in a student's thinking.</p>
           <dl class="meta"><div><dt>For</dt><dd>College students</dd></div><div><dt>Timeline</dt><dd>8 weeks</dd></div><div><dt>Team</dt><dd>4 people</dd></div></dl>
         </div>
       </a>
@@ -951,18 +952,18 @@ td.k{font-weight:600}
 </div>
 
 <!-- ================= SECOND THOUGHT ================= -->
-<div class="page" data-page="second-thought" hidden style="--wash:var(--tan);--edge:var(--tan-edge)">
+<div class="page" data-page="second-thought" hidden style="--wash:var(--powder);--edge:var(--powder-edge)">
   <div class="wrap cs-head">
     <a class="back" href="#work"><span class="arr">←</span> All work</a>
     <div class="tags"><span class="tag">Behavioural Design</span><span class="tag">Research</span><span class="tag">AI Prototyping</span></div>
     <h1>Second Thought</h1>
-    <p class="tagline">Making AI the second step in a student's thinking, not the first.</p>
-    <div class="tldr"><b>TL;DR</b><p>Students want their ideas to be their own, yet reach for AI the moment they're stuck, and regret it later. We expected laziness; we found peer pressure and habit. We built two nudges: an AI skill that asks before it answers, and a FigJam plugin that turns AI into a group conversation. Testing taught us that a tool meant to restore ownership can quietly take it away.</p></div>
+    <p class="tagline">Making AI the second step in a student's thinking.</p>
+    <div class="tldr"><b>TL;DR</b><p>Students often reach for AI the moment they get stuck, then regret it because the work doesn't feel like theirs. After interviewing 12 students, we found that deadline pressure and peers' habits drive this. We built two interventions that ask questions instead of giving answers: an AI skill for solo work and a FigJam plugin for groups. Across two rounds of testing, users reported deeper thinking and a stronger sense of ownership.</p></div>
     <dl class="cs-meta">
-      <div><dt>Role</dt><dd><span class="tbd">your role</span></dd></div>
+      <div><dt>Role</dt><dd>Primary research<br>Workflow of both interventions<br>Usability testing</dd></div>
       <div><dt>Timeline</dt><dd>8 weeks</dd></div>
-      <div><dt>Team</dt><dd>Ovee, Nishant, Aayush &amp; me</dd></div>
-      <div><dt>Tools</dt><dd>Claude, FigJam</dd></div>
+      <div><dt>Team</dt><dd>Ovee, Nishant, Aayush</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code, FigJam</dd></div>
     </dl>
   </div>
   <div class="wrap"><div class="ph cs-hero"><span class="hand">hero: the skill conversation next to the plugin on a FigJam board</span></div></div>
