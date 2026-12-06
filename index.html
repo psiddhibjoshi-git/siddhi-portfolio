@@ -515,41 +515,40 @@ td.k{font-weight:600}
 /* ---------- second thought: visual-first case study ---------- */
 .cap{font-size:var(--fs-small);color:var(--muted);max-width:64ch}
 .sub{font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500}
-.st-hero{margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,40px) clamp(20px,4vw,56px);overflow:hidden}
-.sv-art{position:relative;height:clamp(300px,30vw,380px)}
-.sv-who{position:absolute;left:0;right:0;bottom:0;margin-inline:auto;width:auto;height:auto;max-width:100%;max-height:calc(100% - 62px);pointer-events:none;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
-.sv-who.on{opacity:1;transform:none}
-.sv-who[data-s="3"]{max-height:none;height:calc((100% - 62px) * 1.3);bottom:calc((100% - 62px) * -.3)}
-.sv-bub{position:absolute;top:4px;left:50%;z-index:2;width:max-content;max-width:min(80%,300px);margin:0;padding:10px 16px;border-radius:22px;background:var(--paper);border:1.5px solid var(--orange);font-size:var(--fs-small);line-height:1.4;color:var(--text);text-align:center;opacity:0;transform:translateX(-50%) scale(.8);transform-origin:45% 100%;transition:opacity .2s,transform .2s}
-.sv-bub.on{animation:svPop .5s cubic-bezier(.3,1.5,.5,1) both}
-.sv-bub::before,.sv-bub::after{content:"";position:absolute;border-radius:50%;background:var(--paper);border:1.5px solid var(--orange)}
-.sv-bub::before{width:12px;height:12px;bottom:-17px;left:44%}
-.sv-bub::after{width:7px;height:7px;bottom:-29px;left:41%}
-.sv-panel{display:grid;width:100%;max-width:420px}
-.sv-scene{grid-area:1/1;display:grid;gap:10px;align-content:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
-.sv-scene.on{opacity:1;visibility:visible;transition:opacity .4s}
-.sv-scene.on .sv-in{animation:stIn .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
-.sv-card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 14px 28px -22px var(--shadow)}
-.sv-card small{display:block;font-family:var(--f-mono);color:var(--text-muted);margin-bottom:6px}
-.sv-kick{margin:0;font-family:var(--f-display);font-size:var(--fs-small);font-weight:500;color:var(--accent)}
-.sv-doc b{display:block;font-family:var(--f-display);font-weight:600;font-size:var(--fs-body);line-height:1.35}
-.sv-doc em{display:block;font-style:normal;font-size:var(--fs-xs);color:var(--text-muted);margin-top:4px}
-.sv-blank{margin:12px 0 0;min-height:110px;border-top:1px dashed var(--line);padding-top:12px}
-.sv-blank i{display:inline-block;width:1.5px;height:1.1em;background:var(--text);animation:blink .9s steps(1) infinite}
-.sv-chat{display:grid;gap:10px}
-.sv-chat .st-msg{max-width:92%}
-.sv-chat .me{justify-self:end}
-.sv-swap{display:grid;justify-self:start;width:min(100%,290px)}
-.sv-swap > *{grid-area:1/1;align-self:start}
-.sv-dots{justify-self:start}
-.sv-scene.on .sv-dots{animation:stIn .3s .9s both,svFade .2s 2.1s forwards}
-.sv-ans{max-width:none!important}
-.sv-sk{display:block;height:7px;margin-top:8px;border-radius:4px;width:var(--w);background:color-mix(in srgb,var(--text) 16%,transparent);transform-origin:left}
-.sv-scene.on .sv-sk{animation:svGrow .35s var(--d) both}
-.sv-tool p{margin:0 0 10px;font-size:var(--fs-small);line-height:1.45;color:var(--text)}
-.sv-scene.on .sv-pick{animation:svPick .3s var(--d) both}
-.sv-res{display:flex;align-items:center;gap:12px;font-family:var(--f-display);font-weight:600;font-size:var(--fs-h3);line-height:1.25;color:var(--text)}
-.sv-res span{flex:none;width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-size:var(--fs-body)}
+.st-hero{margin:10px 0 0;border-radius:24px;background:var(--wash);padding:clamp(24px,4vw,48px) clamp(20px,4vw,48px) clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr);align-items:center;gap:clamp(16px,2.5vw,28px);overflow:hidden}
+.sv-stage svg{display:block;width:100%;height:auto}
+.sv-ink{fill:none;stroke:var(--orange);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.sv-ink .bg{fill:var(--wash)}
+.sv-ink .chr{stroke-width:2.8}
+.sv-ink .bgfill{fill:var(--wash);stroke:none}
+.sv-ink .tint{fill:color-mix(in srgb,var(--orange) 55%,var(--wash))}
+.sv-ink .tint2{fill:color-mix(in srgb,var(--orange) 22%,var(--wash))}
+.sv-ink .dot{fill:var(--orange);stroke:none}
+.sv-ink .board{fill:url(#svDots)}
+.scn{opacity:0;transition:opacity .5s}
+.scn.on{opacity:1}
+.scn .a,.scn .reach,.scn .o,.scn .lean,.scn .bob,.scn .fl{transform-box:fill-box;transform-origin:center}
+.scn .a,.scn .reach{opacity:0}
+.scn.on .a{animation:svA .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.scn.on .a.fl{animation:svA .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) both,svFl 2.4s ease-in-out calc(var(--d,0s) + .5s) infinite}
+.scn.on .o{animation:svO .3s var(--d,0s) forwards}
+.scn .reach{transform-origin:var(--o,0 0)}
+.scn.on .reach{animation:svReach .8s cubic-bezier(.3,1.3,.5,1) var(--d,0s) both}
+.scn .dr{stroke-dasharray:var(--l);stroke-dashoffset:var(--l)}
+.scn.on .dr{animation:svDraw .45s ease var(--d,0s) forwards}
+.scn .lean{transform-origin:50% 100%}
+.scn.on .lean{animation:svLean .9s ease var(--d,0s) forwards}
+.scn.on .bob{animation:svBob 3.4s ease-in-out infinite}
+.st-hero.still .scn .a,.st-hero.still .scn .reach{opacity:1}
+.st-hero.still .scn .o{opacity:0}
+.st-hero.still .scn .dr{stroke-dashoffset:0}
+@keyframes svA{from{opacity:0;transform:translateY(8px) scale(.85)}to{opacity:1;transform:none}}
+@keyframes svO{to{opacity:0}}
+@keyframes svReach{from{opacity:0;transform:rotate(var(--r,30deg))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes svDraw{to{stroke-dashoffset:0}}
+@keyframes svLean{to{transform:translateX(-10px) rotate(-4deg)}}
+@keyframes svBob{50%{transform:translateY(-2px)}}
+@keyframes svFl{50%{transform:translateY(-4px) rotate(-6deg)}}
 .sv-cap{grid-column:1/-1;margin:0}
 .sv-bars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.2vw,12px);margin-bottom:14px}
 .sv-bars button{position:relative;height:14px;padding:0;background:none;border:0;cursor:pointer}
@@ -560,13 +559,6 @@ td.k{font-weight:600}
 .sv-tldr span.done{color:var(--text)}
 .sv-tldr span.on{color:var(--text);background-size:100% 45%}
 .st-hero.still *{animation:none!important}
-.st-hero.still .sv-dots{display:none}
-.st-hero.still .sv-pick{background:var(--accent);color:var(--on-accent)}
-.st-hero.still .sv-bub{opacity:1;transform:translateX(-50%)}
-@keyframes svPop{from{opacity:0;transform:translateX(-50%) scale(.6)}to{opacity:1;transform:translateX(-50%) scale(1)}}
-@keyframes svFade{to{opacity:0;visibility:hidden}}
-@keyframes svGrow{from{transform:scaleX(0)}}
-@keyframes svPick{to{background:var(--accent);color:var(--on-accent);transform:scale(1.06)}}
 .st-msg{max-width:88%;padding:10px 14px;border-radius:16px;font-size:var(--fs-small);line-height:1.45;animation:stIn .45s cubic-bezier(.2,.8,.2,1) both}
 .st-msg.me{align-self:flex-end;background:var(--text);color:var(--bg);border-bottom-right-radius:4px}
 .st-msg.ai{align-self:flex-start;background:var(--paper);color:var(--text);border:1px solid var(--line);border-bottom-left-radius:4px}
@@ -677,15 +669,12 @@ td.k{font-weight:600}
 .im small b{display:block;font-family:var(--f-display);font-size:var(--fs-xs);color:var(--accent);font-weight:500}
 @media (max-width:900px){
   .st-hero{grid-template-columns:1fr}
-  .sv-art{height:280px}
-  .sv-panel{max-width:none}
   .scen,.who{grid-template-columns:1fr}
   .scen img{max-width:160px}
   .funnel{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
   .fboard{grid-template-columns:1fr}
 }
 @media (max-width:640px){
-  .sv-art{height:250px}
   .moment{grid-template-columns:1fr}
   .moment .ar{rotate:90deg}
   .arrows li{grid-template-columns:1fr;gap:4px}
@@ -1182,37 +1171,7 @@ td.k{font-weight:600}
     </dl>
   </div>
   <div class="wrap"><figure class="st-hero" id="stHero">
-    <div class="sv-art" aria-hidden="true">
-      <img class="sv-who on" data-s="0" src="img/st-think.webp" width="560" height="837" alt="">
-      <img class="sv-who" data-s="1 2" src="img/st-laptop.webp" width="900" height="541" alt="">
-      <img class="sv-who" data-s="3" src="img/st-wave.webp" width="560" height="509" alt="">
-      <p class="sv-bub"></p>
-    </div>
-    <div class="sv-panel" aria-hidden="true">
-      <div class="sv-scene on" data-s="0">
-        <div class="sv-card sv-doc sv-in" style="--d:.1s"><small>Assignment 3 · due tomorrow, 9 am</small><b>Critique a product, service or experience</b><em>0 / 500 words</em><p class="sv-blank"><i></i></p></div>
-      </div>
-      <div class="sv-scene" data-s="1">
-        <div class="sv-card sv-chat sv-in" style="--d:.1s">
-          <small>any AI chat</small>
-          <p class="st-msg me sv-in" style="--d:.4s">do this for me</p>
-          <div class="sv-swap">
-            <div class="st-dots sv-dots"><i></i><i></i><i></i></div>
-            <div class="st-msg ai sv-ans sv-in" style="--d:2.2s"><b>AI</b>Sure! Here's your full critique:<span class="sv-sk" style="--w:100%;--d:2.5s"></span><span class="sv-sk" style="--w:92%;--d:2.65s"></span><span class="sv-sk" style="--w:97%;--d:2.8s"></span><span class="sv-sk" style="--w:88%;--d:2.95s"></span><span class="sv-sk" style="--w:60%;--d:3.1s"></span></div>
-          </div>
-        </div>
-      </div>
-      <div class="sv-scene" data-s="2">
-        <p class="sv-kick sv-in" style="--d:.1s">So we built Second Thought</p>
-        <div class="sv-card sv-tool sv-in" style="--d:.5s"><small>AI skill · solo</small><p>Before I help: where would you start?</p><div class="st-chips"><i>The user</i><i class="sv-pick" style="--d:3.4s">The problem</i><i>Not sure yet</i></div></div>
-        <div class="sv-card sv-tool sv-in" style="--d:1.5s"><small>FigJam plugin · group</small><p>Before we dig in, how's everyone doing?</p><div class="st-chips"><i>Stuck</i><i class="sv-pick" style="--d:4.2s">Thinking</i><i>Just slow</i></div></div>
-      </div>
-      <div class="sv-scene" data-s="3">
-        <p class="sv-kick sv-in" style="--d:.1s">What testers reported</p>
-        <div class="sv-card sv-res sv-in" style="--d:.6s"><span>✓</span>Deeper thinking</div>
-        <div class="sv-card sv-res sv-in" style="--d:1.2s"><span>✓</span>A stronger sense of ownership</div>
-      </div>
-    </div>
+    <div class="sv-stage" aria-hidden="true"><svg viewBox="0 0 960 400" class="sv-ink" role="img" aria-label="Animated story of the project"><defs><pattern id="svDots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" style="fill:var(--orange);opacity:.4"/></pattern><filter id="svRough" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g filter="url(#svRough)"><g class="scn on" data-s="0"><g class="chr" transform="translate(380,160) scale(1.25)"><g class="bob"><path class="bg" d="M-40,150 C-44,100 -44,60 -30,44 C-18,36 18,36 30,44 C44,60 44,100 40,150"/><path d="M-7,29 L-7,38 M7,29 L7,38"/><path class="tint" d="M-31,6 C-40,-26 -16,-44 4,-42 C28,-40 41,-22 35,6 C39,24 37,42 28,52 C22,44 20,36 20,30 L-20,30 C-20,38 -24,46 -30,52 C-39,40 -37,22 -31,6 Z"/><circle class="bg" r="30"/><path class="tint" d="M-29,-6 C-24,-31 21,-36 30,-4 C19,-15 4,-17 -5,-11 C-12,-17 -22,-15 -29,-6 Z"/><g><path d="M-16,-6 L-6,-10 M6,-9 L16,-4"/><circle class="dot" cx="-10" cy="2" r="3"/><circle class="dot" cx="10" cy="2" r="3"/><path d="M-8,16 q4,-4 8,0 t8,0"/></g><g class="o" style="--d:1.5s"><path d="M30,48 C44,72 56,96 74,106 L98,108"/><circle class="bg" cx="102" cy="108" r="7.5"/></g><g class="reach" style="--d:1.5s;--o:0 0;--r:30deg"><path d="M30,48 C64,64 110,60 158,44"/><circle class="bg" cx="163" cy="43" r="7.5"/></g></g></g><rect class="bgfill" x="0" y="270" width="960" height="140"/><path d="M110,270 L850,270"/><g transform="translate(560,270)"><path class="bg" d="M0,-2 L200,-2 L186,-14 L14,-14 Z"/><rect class="bg" x="22" y="-150" width="156" height="132" rx="8"/></g><g transform="translate(660,186)"><g class="a" style="--d:1.9s"><path class="bg" d="M-38,-26 h76 a10,10 0 0 1 10,10 v30 a10,10 0 0 1 -10,10 h-48 l-14,12 v-12 h-14 a10,10 0 0 1 -10,-10 v-30 a10,10 0 0 1 10,-10 Z"/><path class="tint" d="M0,-16 C2,-6 4,-4 13,-2 C4,0 2,2 0,12 C-2,2 -4,0 -13,-2 C-4,-4 -2,-6 0,-16 Z"/></g></g><g transform="translate(440,70) scale(1.2)"><g class="a fl" style="--d:0.3s"><path d="M-8,-8 C-8,-21 11,-21 11,-8 C11,0 1,1 1,9 M1,17 L1,18"/></g></g><g transform="translate(330,64) scale(0.85)"><g class="a fl" style="--d:0.6s"><path d="M-8,-8 C-8,-21 11,-21 11,-8 C11,0 1,1 1,9 M1,17 L1,18"/></g></g></g><g class="scn" data-s="1"><g class="chr" transform="translate(380,160) scale(1.25)"><g class="lean" style="--d:2.6s"><g class="bob"><path class="bg" d="M-40,150 C-44,100 -44,60 -30,44 C-18,36 18,36 30,44 C44,60 44,100 40,150"/><path d="M-7,29 L-7,38 M7,29 L7,38"/><path class="tint" d="M-31,6 C-40,-26 -16,-44 4,-42 C28,-40 41,-22 35,6 C39,24 37,42 28,52 C22,44 20,36 20,30 L-20,30 C-20,38 -24,46 -30,52 C-39,40 -37,22 -31,6 Z"/><circle class="bg" r="30"/><path class="tint" d="M-29,-6 C-24,-31 21,-36 30,-4 C19,-15 4,-17 -5,-11 C-12,-17 -22,-15 -29,-6 Z"/><g class="o" style="--d:2.6s"><circle class="dot" cx="-10" cy="2" r="3"/><circle class="dot" cx="10" cy="2" r="3"/><path d="M-6,15 L6,15"/></g><g class="a" style="--d:2.6s"><path d="M-16,-4 L-6,-9 M6,-9 L16,-4 M-14,4 h7 M7,4 h7 M-8,18 Q0,11 8,18"/></g><g><path d="M30,48 C44,72 56,96 74,106 L98,108"/><circle class="bg" cx="102" cy="108" r="7.5"/></g></g></g></g><rect class="bgfill" x="0" y="270" width="960" height="140"/><path d="M110,270 L850,270"/><g transform="translate(560,270)"><path class="bg" d="M0,-2 L200,-2 L186,-14 L14,-14 Z"/><rect class="bg" x="22" y="-150" width="156" height="132" rx="8"/></g><path class="dr" style="--l:130;--d:0.50s" d="M600,142 h120"/><path class="dr" style="--l:130;--d:0.66s" d="M600,157 h112"/><path class="dr" style="--l:130;--d:0.82s" d="M600,172 h124"/><path class="dr" style="--l:130;--d:0.98s" d="M600,187 h96"/><path class="dr" style="--l:130;--d:1.14s" d="M600,202 h118"/><path class="dr" style="--l:130;--d:1.30s" d="M600,217 h104"/><path class="dr" style="--l:130;--d:1.46s" d="M600,232 h70"/><g transform="translate(722,140)"><g class="a" style="--d:1.9s"><circle class="tint" r="11"/><path d="M-5,0 L-1,4 L6,-4"/></g></g></g><g class="scn" data-s="2"><rect class="board" x="70" y="56" width="400" height="270" rx="16"/><g transform="translate(120,96) rotate(-4)"><g><rect class="tint2" width="60" height="60" rx="3"/></g></g><g transform="translate(236,118) rotate(3)"><g><rect class="tint2" width="60" height="60" rx="3"/></g></g><g transform="translate(150,214) rotate(2)"><g><rect class="tint2" width="60" height="60" rx="3"/></g></g><rect class="bg" x="220" y="300" width="100" height="16" rx="8"/><rect class="bg" x="510" y="62" width="180" height="262" rx="16"/><circle class="bg" cx="538" cy="90" r="11"/><g transform="translate(552,90) scale(.6)"><path d="M-14,-6 C-12,-2 -10,0 -4,0 C-10,0 -12,2 -14,8 C-16,2 -18,0 -24,0 C-18,0 -16,-2 -14,-6 Z"/></g><path d="M510,114 L690,114"/><g transform="translate(530,132)"><g class="a" style="--d:0.8s"><path class="bg" d="M14,0 h76 a14,14 0 0 1 14,14 v8 a14,14 0 0 1 -14,14 h-64 l-12,10 v-10 h-2 a14,14 0 0 1 -14,-14 v-8 a14,14 0 0 1 14,-14 Z"/><g transform="translate(52.0,20) scale(.62)"><path d="M-8,-8 C-8,-21 11,-21 11,-8 C11,0 1,1 1,9 M1,17 L1,18"/></g></g></g><g transform="translate(552,192)"><g class="a" style="--d:1.8s"><path class="bg" d="M14,0 h76 a14,14 0 0 1 14,14 v8 a14,14 0 0 1 -14,14 h-64 l-12,10 v-10 h-2 a14,14 0 0 1 -14,-14 v-8 a14,14 0 0 1 14,-14 Z"/><g transform="translate(52.0,20) scale(.62)"><path d="M-8,-8 C-8,-21 11,-21 11,-8 C11,0 1,1 1,9 M1,17 L1,18"/></g></g></g><g transform="translate(530,252)"><g class="a" style="--d:2.8s"><path class="bg" d="M14,0 h76 a14,14 0 0 1 14,14 v8 a14,14 0 0 1 -14,14 h-64 l-12,10 v-10 h-2 a14,14 0 0 1 -14,-14 v-8 a14,14 0 0 1 14,-14 Z"/><g transform="translate(52.0,20) scale(.62)"><path d="M-8,-8 C-8,-21 11,-21 11,-8 C11,0 1,1 1,9 M1,17 L1,18"/></g></g></g><g class="chr" transform="translate(840,176) scale(1.25)"><g class="bob"><path class="bg" d="M-40,240 C-44,100 -44,60 -30,44 C-18,36 18,36 30,44 C44,60 44,100 40,240"/><path d="M-7,29 L-7,38 M7,29 L7,38"/><path class="tint" d="M-31,6 C-40,-26 -16,-44 4,-42 C28,-40 41,-22 35,6 C39,24 37,42 28,52 C22,44 20,36 20,30 L-20,30 C-20,38 -24,46 -30,52 C-39,40 -37,22 -31,6 Z"/><circle class="bg" r="30"/><path class="tint" d="M-29,-6 C-24,-31 21,-36 30,-4 C19,-15 4,-17 -5,-11 C-12,-17 -22,-15 -29,-6 Z"/><g class="o" style="--d:0.9s"><circle class="dot" cx="-10" cy="2" r="3"/><circle class="dot" cx="10" cy="2" r="3"/><path d="M-6,15 L6,15"/></g><g class="a" style="--d:0.9s"><path d="M6,-13 Q11,-16 16,-11"/><circle class="dot" cx="-6" cy="-1" r="3"/><circle class="dot" cx="13" cy="-1" r="3"/><circle cx="4" cy="15" r="3"/></g><g class="a" style="--d:0.9s"><path d="M-30,46 C-52,80 -26,94 -6,42"/><circle class="bg" cx="-5" cy="38" r="7.5"/></g><g class="a" style="--d:4.2s"><path d="M-22,-44 L-30,-58 M0,-50 L0,-66 M22,-44 L30,-58"/></g></g></g></g><g class="scn" data-s="3"><rect class="board" x="250" y="46" width="460" height="270" rx="16"/><g transform="translate(290,84) rotate(-3)"><g><rect class="tint2" width="60" height="60" rx="3"/><path d="M10,20 h36 M10,32 h28"/></g></g><g transform="translate(470,74) rotate(4)"><g><rect class="tint2" width="60" height="60" rx="3"/><path d="M10,20 h36 M10,32 h28"/></g></g><g transform="translate(330,200) rotate(2)"><g class="a" style="--d:0.9s"><rect class="tint2" width="60" height="60" rx="3"/><path d="M10,20 h36 M10,32 h28"/></g></g><g transform="translate(560,190) rotate(-3)"><g class="a" style="--d:1.7s"><rect class="tint2" width="60" height="60" rx="3"/><path d="M10,20 h36 M10,32 h28"/></g></g><path class="dr" style="--l:140;--d:2.3s" d="M322,148 C326,170 340,184 356,198"/><path class="dr" style="--l:140;--d:2.7s" d="M504,138 C520,160 560,170 584,188"/><path class="dr" style="--l:220;--d:3.1s" d="M394,230 C440,250 520,246 556,222"/><rect class="bg" x="430" y="290" width="100" height="16" rx="8"/><g class="chr" transform="translate(140,196) scale(1.25)"><g class="bob"><path class="bg" d="M-40,240 C-44,100 -44,60 -30,44 C-18,36 18,36 30,44 C44,60 44,100 40,240"/><path d="M-7,29 L-7,38 M7,29 L7,38"/><path class="tint" d="M-31,6 C-40,-26 -16,-44 4,-42 C28,-40 41,-22 35,6 C39,24 37,42 28,52 C22,44 20,36 20,30 L-20,30 C-20,38 -24,46 -30,52 C-39,40 -37,22 -31,6 Z"/><circle class="bg" r="30"/><path class="tint" d="M-29,-6 C-24,-31 21,-36 30,-4 C19,-15 4,-17 -5,-11 C-12,-17 -22,-15 -29,-6 Z"/><g><path d="M-14,4 Q-10,-3 -6,4 M6,4 Q10,-3 14,4 M-9,12 Q0,23 9,12"/></g><g class="reach" style="--d:0.4s;--o:0 100%;--r:45deg"><path d="M30,46 C60,30 92,10 120,0"/><circle class="bg" cx="124" cy="-2" r="7.5"/></g></g></g><g class="chr" transform="translate(830,196) scale(1.25)"><g class="bob"><path class="bg" d="M-40,240 C-44,100 -44,60 -30,44 C-18,36 18,36 30,44 C44,60 44,100 40,240"/><path d="M-7,29 L-7,38 M7,29 L7,38"/><circle class="bg" r="30"/><path class="tint" d="M-30,-1 C-35,-39 35,-39 30,-1 C24,-16 10,-21 0,-14 C-10,-21 -24,-16 -30,-1 Z"/><g class="o" style="--d:3.5s"><circle class="dot" cx="-10" cy="2" r="3"/><circle class="dot" cx="10" cy="2" r="3"/><path d="M-6,15 L6,15"/></g><g class="a" style="--d:3.5s"><path d="M-14,4 Q-10,-3 -6,4 M6,4 Q10,-3 14,4 M-9,12 Q0,23 9,12"/></g><g class="reach" style="--d:3.5s;--o:100% 100%;--r:-35deg"><path d="M-30,46 C-60,40 -92,30 -116,22"/><circle class="bg" cx="-120" cy="22" r="7.5"/></g><g class="a" style="--d:4s"><path d="M30,-40 L40,-52 M40,-24 L54,-28"/></g></g></g></g></g></svg></div>
     <figcaption class="sv-cap">
       <div class="sv-bars"><button type="button" aria-label="Part 1: stuck"><i></i></button><button type="button" aria-label="Part 2: the work isn't theirs"><i></i></button><button type="button" aria-label="Part 3: what we built"><i></i></button><button type="button" aria-label="Part 4: what testers reported"><i></i></button></div>
       <p class="sv-tldr"><span class="on">Students reach for AI the moment they're stuck,</span> <span>then feel the work isn't theirs.</span> <span>We built an AI skill and a FigJam plugin that ask questions first,</span> <span>and testers reported deeper thinking and a stronger sense of ownership.</span></p>
@@ -1613,32 +1572,22 @@ route();
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(upd,60)); upd();
 })();
 
-// second thought hero: the TL;DR told as a four-part story
+// second thought hero: the TL;DR as a four-part drawn story, synced to the caption
 (function(){
   const fig=document.getElementById('stHero'); if(!fig) return;
-  const scenes=[...fig.querySelectorAll('.sv-scene')], who=[...fig.querySelectorAll('.sv-who')];
-  const parts=[...fig.querySelectorAll('.sv-tldr span')], bars=[...fig.querySelectorAll('.sv-bars button')], bub=fig.querySelector('.sv-bub');
-  const DUR=[5200,6400,6800,5400];
-  const BUB=[[[300,'Where do I even start?'],[2700,"…I'll just ask AI."]],
-             [[3700,"Done. But it doesn't feel like mine."]],
-             [[2500,"Hmm… I'd start with the problem."]],
-             [[700,'This idea is mine.']]];
+  const scenes=[...fig.querySelectorAll('.scn')], parts=[...fig.querySelectorAll('.sv-tldr span')], bars=[...fig.querySelectorAll('.sv-bars button')];
+  const DUR=[5200,5600,6400,6600];
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur=0, timers=[], playing=false, inView=false;
-  const clear=()=>{timers.forEach(clearTimeout);timers=[]};
-  function say(t){bub.classList.remove('on');if(!t){bub.textContent='';return}void bub.offsetWidth;bub.textContent=t;bub.classList.add('on')}
+  let cur=0, timer=0, playing=false, inView=false;
   function show(n,anim){
-    clear(); cur=n;
+    clearTimeout(timer); cur=n;
     scenes.forEach((s,i)=>s.classList.toggle('on',i===n));
-    who.forEach(w=>w.classList.toggle('on',w.dataset.s.split(' ').includes(String(n))));
     parts.forEach((p,i)=>{p.classList.toggle('on',i===n);p.classList.toggle('done',i<n)});
     bars.forEach((b,i)=>{const f=b.firstElementChild;f.style.transition='none';f.style.width=i<n?'100%':'0%';b.toggleAttribute('aria-current',i===n)});
     const f=bars[n].firstElementChild;
-    if(!anim){say(BUB[n][BUB[n].length-1][1]);f.style.width='100%';return}
-    say(null);
-    BUB[n].forEach(([t,x])=>timers.push(setTimeout(()=>say(x),t)));
+    if(!anim){f.style.width='100%';return}
     void f.offsetWidth; f.style.transition='width '+DUR[n]+'ms linear'; f.style.width='100%';
-    timers.push(setTimeout(()=>show((n+1)%scenes.length,true),DUR[n]));
+    timer=setTimeout(()=>show((n+1)%scenes.length,true),DUR[n]);
   }
   const go=i=>show(i,!reduce&&playing);
   bars.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
@@ -1646,7 +1595,7 @@ route();
   if(reduce){fig.classList.add('still');show(3,false);return}
   const sync=()=>{const on=inView&&!document.hidden;
     if(on&&!playing){playing=true;show(cur,true)}
-    else if(!on&&playing){playing=false;clear();const f=bars[cur].firstElementChild;f.style.width=getComputedStyle(f).width;f.style.transition='none'}};
+    else if(!on&&playing){playing=false;clearTimeout(timer);const f=bars[cur].firstElementChild;f.style.width=getComputedStyle(f).width;f.style.transition='none'}};
   new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;sync()}),{threshold:.35}).observe(fig);
   document.addEventListener('visibilitychange',sync);
 })();
