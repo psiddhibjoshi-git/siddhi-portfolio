@@ -499,68 +499,19 @@ td.k{font-weight:600}
 .next .arr{font-size:var(--fs-h2);transition:transform .3s}
 .next:hover .arr{transform:translateX(8px)}
 
-/* ---------- photo + interface (second thought) ---------- */
-.ui{position:absolute;z-index:2;background:var(--paper);color:var(--text);border-radius:14px;padding:10px 12px;font-size:var(--fs-xs);line-height:1.4;box-shadow:0 18px 40px -16px rgba(0,0,0,.45),0 0 0 1px rgba(0,0,0,.05)}
-.ui > b{display:block;font-family:var(--f-display);font-weight:500;color:var(--accent);margin-bottom:2px}
-.ui .mut{color:var(--text-muted)}
-.selx{background:color-mix(in srgb,var(--accent) 24%,transparent);border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* ---------- key line shown as a text selection ---------- */
 .umenu{position:absolute;z-index:3;display:flex;white-space:nowrap;border-radius:10px;background:var(--text);color:var(--bg);font-family:var(--f-display);font-size:var(--fs-xs);font-weight:500;line-height:1;box-shadow:0 12px 24px -12px rgba(0,0,0,.5)}
 .umenu b{font-weight:500;padding:8px 10px}
 .umenu b + b{border-left:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
-.frame .cover.pc{background:var(--bg-sunken)}
-.pc > img{width:100%;height:100%;object-fit:cover;display:block}
-.pc .u-ans{left:45%;top:31%;width:44%}
-.pc .umenu{left:47%;top:17%}
-.phx{position:relative;margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/2;background:var(--bg-sunken)}
-.phx > img{width:100%;height:100%;object-fit:cover;display:block}
-.phx + .cap,.phx-cap{margin-top:10px}
-.u-note{top:6%;right:4%;width:min(36%,260px);display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center}
-.u-note i{grid-row:span 2;width:28px;height:28px;border-radius:8px;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal;font-family:var(--f-display);font-weight:600}
-.u-note b{font-family:var(--f-display);font-weight:600;font-size:var(--fs-small);color:var(--text);margin:0}
-.u-chat{top:36%;right:4%;width:min(36%,260px);display:grid;gap:6px}
-.u-chat span{justify-self:start;padding:7px 11px;border-radius:14px 14px 14px 4px;background:var(--bg-sunken);font-size:var(--fs-small)}
-.u-chat em{font-style:normal;display:block;font-size:var(--fs-xs);color:var(--text-muted)}
-.u-ask{left:4%;bottom:6%;width:min(48%,360px);display:flex;align-items:center;gap:10px;border-radius:99px;padding:8px 8px 8px 16px;font-size:var(--fs-small)}
-.u-ask span{flex:1}
-.u-ask i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-style:normal}
-.qph{display:grid;gap:14px}
-.qph .phx{aspect-ratio:16/9}
-.qb{position:absolute;z-index:2;max-width:min(38%,320px);margin:0;padding:12px 15px;border-radius:18px 18px 18px 4px;background:var(--paper);color:var(--text);font-size:var(--fs-small);line-height:1.45;box-shadow:0 18px 40px -16px rgba(0,0,0,.45)}
-.qb cite{display:block;font-style:normal;font-size:var(--fs-xs);color:var(--text-muted);margin-bottom:3px}
-.qb.dark{background:var(--text);color:var(--bg);border-radius:18px 18px 4px 18px}
-.qb.dark cite{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.qb.q1{left:3%;top:6%}
-.qb.q2{right:3%;top:8%;max-width:min(32%,280px)}
-.qb.q3{left:34%;bottom:6%;max-width:min(30%,260px)}
-.qph .qwall{columns:2 240px}
 .hmw .sel{position:relative;background:linear-gradient(color-mix(in srgb,var(--accent) 24%,transparent),color-mix(in srgb,var(--accent) 24%,transparent)) no-repeat 0 0/100% 100%;border-radius:2px}
 .hmw .sel::before,.hmw .sel::after{content:"";position:absolute;width:2px;background:var(--accent);top:-.08em;bottom:-.08em}
 .hmw .sel::before{left:-1px}.hmw .sel::after{right:-1px}
 .hmw .sel .umenu{left:0;bottom:calc(100% + 12px);letter-spacing:0}
-.phx .ui,.phx .qb,.hmw .umenu{transition:none}
-.phx:not(.in) .ui,.phx:not(.in) .qb,.hmw:not(.in) .umenu{opacity:0}
-.phx.in .ui,.phx.in .qb{animation:stIn .55s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
+.hmw:not(.in) .umenu{opacity:0}
 .hmw.in .umenu{animation:stIn .45s cubic-bezier(.2,.8,.2,1) .5s both}
 .hmw:not(.in) .sel{background-size:0% 100%}
 .hmw.in .sel{transition:background-size .5s ease}
-.u-ask .typ{display:inline-block;clip-path:inset(0 100% 0 0)}
-.phx.in .u-ask .typ{animation:phType 1.1s steps(14) 2.1s forwards}
-@keyframes phType{to{clip-path:inset(0 0 0 0)}}
-@media (prefers-reduced-motion:reduce){.phx .ui,.phx .qb,.hmw .umenu{opacity:1!important;animation:none!important}.u-ask .typ{clip-path:none}.hmw .sel{background-size:100% 100%!important}}
-@media (hover:none){.frame .cover.pc{opacity:1}}
-@media (max-width:640px){
-  .phx{aspect-ratio:4/5}
-  .phx > img{object-position:22% 50%}
-  .u-note{width:64%;top:auto;bottom:calc(4% + 58px)}
-  .u-chat{display:none}
-  .u-ask{width:auto;right:4%;bottom:4%}
-  .qph .phx{aspect-ratio:auto;overflow:visible;border-radius:0;background:none}
-  .qph .phx > img{aspect-ratio:4/3;height:auto;border-radius:20px}
-  .qb{position:static;max-width:88%!important;margin-top:0}
-  .qph .qbs{display:grid;gap:10px;margin-top:12px}
-  .qb.q2{justify-self:end}
-  .phx:not(.in) .qb{opacity:1}
-}
+@media (prefers-reduced-motion:reduce){.hmw .umenu{opacity:1!important;animation:none!important}.hmw .sel{background-size:100% 100%!important}}
 /* ---------- second thought: visual-first case study ---------- */
 .cap{font-size:var(--fs-small);color:var(--muted);max-width:64ch}
 .sub{font-family:var(--f-display);font-size:var(--fs-small);color:var(--accent);font-weight:500}
@@ -911,7 +862,7 @@ td.k{font-weight:600}
             <span class="bub ai">sure, but first: what's your hunch?</span>
             <span class="chips"><i>A · the users</i><i>B · the cost</i><i>C · not sure yet</i></span>
           </div></div>
-          <div class="cover pc"><img src="img/st-ph-cover.webp" width="1400" height="933" loading="lazy" alt=""><span class="umenu" aria-hidden="true"><b>Copy</b><b>Select All</b><b>Share</b></span><span class="ui u-ans" aria-hidden="true"><b>AI</b><span class="selx">Here's a full critique of the IRCTC booking flow, ready to submit.</span></span></div>
+          <div class="cover ph"><span class="hand">cover image: skill + plugin</span></div>
           <span class="flabel">Second Thought · Behavioural design</span>
           <i class="hd tl"></i><i class="hd tr"></i><i class="hd bl"></i><i class="hd br"></i>
           <p class="typed" data-text="an AI that asks before it answers." aria-hidden="true"></p>
@@ -1275,13 +1226,6 @@ td.k{font-weight:600}
         <span class="lbl">The problem</span>
         <h2>Students open AI the moment they're stuck, then regret it.</h2>
         <p>They want ideas that are their own. But with a deadline close, AI is faster, so it becomes the first step in their thinking instead of the second.</p>
-        <figure class="phx" id="phStuck">
-          <img src="img/st-ph-stuck.webp" width="1400" height="933" loading="lazy" alt="A student biting a pencil, stuck in front of her laptop">
-          <div class="ui u-note" style="--d:.2s" aria-hidden="true"><i>!</i><span class="mut">Calendar · now</span><b>Assignment 3 is due in 2 hours</b></div>
-          <div class="ui u-chat" style="--d:.8s" aria-hidden="true"><em>Design 2B · group chat</em><span>has anyone started??</span><span>just ask AI, everyone is</span></div>
-          <div class="ui u-ask" style="--d:1.5s" aria-hidden="true"><span><span class="typ">do this for me</span></span><i>↑</i></div>
-        </figure>
-        <p class="cap phx-cap">The two minutes before: a deadline, a group chat, and an AI tab one click away. (Stock photo)</p>
         <figure class="scen">
           <blockquote><span>The scenario we designed for</span>I have to finish this assignment today, and I'm <mark>running out of time</mark>. I want to figure it out myself, but <mark>AI is faster, more convenient</mark>, and helps me when I'm stuck. <mark>Everyone in my group is using it too</mark>, so with the deadline right there, why not just use it? But <mark>I regret it because the idea doesn't feel like mine</mark>, and I feel like I could've done it myself.</blockquote>
           <img src="img/st-think.webp" width="560" height="837" loading="lazy" alt="Line illustration of a student resting her chin on her hand, thinking">
@@ -1311,19 +1255,12 @@ td.k{font-weight:600}
           <div class="fcol"><span class="k">02 · REGRET</span><h3>Why it feels bad after</h3><ul><li>Not their own idea</li><li>Could have done it themselves</li><li>Loss of ownership</li><li>Everyone else does it</li></ul></div>
           <div class="fcol"><span class="k">03 · TIMING</span><h3>When it's most likely</h3><ul><li>Deadline pressure</li><li>Peer pressure</li></ul></div>
         </div>
-        <div class="qph">
-          <figure class="phx" id="phClass">
-            <img src="img/st-ph-class.webp" width="1400" height="788" loading="lazy" alt="Students in a lecture hall looking at their phones">
-            <div class="qbs">
-              <blockquote class="qb dark q1" style="--d:.2s"><cite>Student interview</cite>“Unless it's a group project where… I see them using a lot of AI, then slightly, yeah, I end up using it too.”</blockquote>
-              <blockquote class="qb q2" style="--d:.9s"><cite>Student interview</cite>“I use AI when I'm already very stuck or when I'm already running out of time.”</blockquote>
-              <blockquote class="qb q3" style="--d:1.6s"><cite>Student interview</cite>“It's taking my agency away from me, to put it very bluntly.”</blockquote>
-            </div>
-          </figure>
-          <div class="qwall">
-            <blockquote>“Sometimes it feels like I've borrowed ideas from the AI, or that the AI has influenced me so much that I'm just doing what it wants.”<cite>Student interview</cite></blockquote>
-            <blockquote>“If our college didn't use AI at all… I'd feel much more confident.”<cite>Student interview</cite></blockquote>
-          </div>
+        <div class="qwall">
+          <blockquote class="hi">“Unless it's a group project where… I see them using a lot of AI, then slightly, yeah, I end up using it too.”<cite>Student interview</cite></blockquote>
+          <blockquote>“I use AI when I'm already very stuck or when I'm already running out of time.”<cite>Student interview</cite></blockquote>
+          <blockquote>“It's taking my agency away from me, to put it very bluntly.”<cite>Student interview</cite></blockquote>
+          <blockquote>“Sometimes it feels like I've borrowed ideas from the AI, or that the AI has influenced me so much that I'm just doing what it wants.”<cite>Student interview</cite></blockquote>
+          <blockquote>“If our college didn't use AI at all… I'd feel much more confident.”<cite>Student interview</cite></blockquote>
         </div>
       </div>
 
@@ -1714,9 +1651,9 @@ route();
   document.addEventListener('visibilitychange',sync);
 })();
 
-// photo + interface: pop the overlays in when the photo scrolls into view
+// key line: show the selection menu when the question scrolls into view
 (function(){
-  const els=[...document.querySelectorAll('.phx,.hmw')]; if(!els.length) return;
+  const els=[...document.querySelectorAll('.hmw')]; if(!els.length) return;
   if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.35});
   els.forEach(e=>io.observe(e));
