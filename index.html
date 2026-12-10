@@ -317,6 +317,39 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .meta dd{margin:0;font-size:var(--fs-small)}
 
 
+/* ---------- skills map (hard skills above the line, soft skills below) ---------- */
+.skills-sec{padding-top:0}
+.skcard{background:var(--bg-sunken);border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,48px)}
+.skmap{position:relative;max-width:960px;margin:0 auto;aspect-ratio:1000/660}
+.skmap svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.skmap .arc,.skmap .core{fill:none;stroke:var(--orange);stroke-width:1.6;vector-effect:non-scaling-stroke}
+.skmap .arc{stroke-dasharray:6 6}
+.skmap .under{fill:var(--orange-tint);stroke:none}
+.skmap .hz{stroke:var(--text);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.skmap .ring{fill:var(--bg-sunken);stroke:var(--orange);stroke-width:4}
+.skmap .dot{fill:var(--orange)}
+.skmap .pulse{fill:none;stroke:var(--orange);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:skPulse 2.2s ease-out infinite}
+@keyframes skPulse{from{transform:scale(1);opacity:.6}to{transform:scale(2.4);opacity:0}}
+.skmap .lab{position:absolute;transform:translate(-50%,-50%);text-align:center;white-space:nowrap;line-height:1.3}
+.skmap .ttl b{font-family:var(--f-display);font-weight:600;font-size:var(--fs-body);color:var(--text)}
+.skmap .it{font-size:var(--fs-small);color:var(--text-muted)}
+.skmap .side,.sk-list .side{font-family:var(--f-display);font-weight:600;font-size:var(--fs-small);color:var(--orange-text)}
+.skmap .lab.side{transform:translate(0,-50%);text-align:left}
+.skmap [data-r]{opacity:0;transition:opacity .6s ease,transform .8s cubic-bezier(.3,1.3,.5,1);transition-delay:calc(var(--d,0) * 1s)}
+.skmap svg [data-r]{transform-box:view-box;transform-origin:500px 440px;transform:scale(.9)}
+.skmap [data-r="0"]{--d:0}.skmap [data-r="1"]{--d:.1}.skmap [data-r="2"]{--d:.25}.skmap [data-r="3"]{--d:.4}.skmap [data-r="4"]{--d:.6}
+.skmap.in [data-r]{opacity:1}
+.skmap.in svg [data-r]{transform:none}
+.sk-list{display:none}
+@media (max-width:720px){
+  .skmap .it{display:none}
+  .skmap .ttl b{font-size:var(--fs-xs)}
+  .skmap .side{font-size:var(--fs-xs)}
+  .sk-list{display:grid;gap:18px;margin-top:20px}
+  .sk-list p{margin-top:8px;font-size:var(--fs-small);color:var(--text-muted);line-height:1.5}
+  .sk-list p b{display:block;font-family:var(--f-display);font-weight:600;color:var(--text)}
+}
+@media (prefers-reduced-motion:reduce){.skmap [data-r]{opacity:1;transform:none;transition:none}.skmap .pulse{animation:none;opacity:0}}
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .skill{padding:24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
@@ -847,6 +880,11 @@ td.k{font-weight:600}
     <button class="x-btn" id="introClose" aria-label="Close video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="intro-video"><span class="hand">your 1-minute intro video goes here</span></div>
   </dialog>
+
+  <section class="wrap skills-sec" id="skills">
+    <div class="sec-head"><div><div class="eyebrow">Skills</div><h2>Hard skills on top, soft skills holding them up.</h2></div></div>
+    <div class="skcard"><div class="skmap" role="img" aria-label="Hard skills above the line: tools (Figma, FigJam, Claude Code, AI prototyping), methods (design and UX research, field visits, usability testing) and craft (interaction, toolkit and behavioural design). Soft skills below the line: storytelling, curiosity, asking better questions and teamwork."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/><g data-r="1"><g class="mark" transform="translate(594,263)"><circle class="pulse" r="11"/><circle class="ring" r="11"/><circle class="dot" r="4.5"/></g></g></svg><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab side" data-r="4" style="left:4.00%;top:84.85%">Soft skills</div><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab it" data-r="3" style="left:50.00%;top:15.15%">Figma &amp; FigJam</div><div class="lab it" data-r="3" style="left:21.30%;top:36.36%">Claude Code</div><div class="lab it" data-r="3" style="left:78.70%;top:36.36%">AI prototyping</div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Methods</b></div><div class="lab it" data-r="2" style="left:50.00%;top:30.30%">design &amp; UX research</div><div class="lab it" data-r="2" style="left:28.40%;top:48.18%">field visits</div><div class="lab it" data-r="2" style="left:71.60%;top:48.18%">usability testing</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab it" data-r="1" style="left:50.00%;top:52.73%">interaction design</div><div class="lab it" data-r="1" style="left:50.00%;top:56.67%">toolkit &amp; behavioural design</div><div class="lab ttl" data-r="4" style="left:50.00%;top:72.42%"><b>Mindset</b></div><div class="lab it" data-r="4" style="left:50.00%;top:76.97%">storytelling</div><div class="lab it" data-r="4" style="left:50.00%;top:80.91%">curiosity</div><div class="lab it" data-r="4" style="left:50.00%;top:84.85%">asking better questions</div><div class="lab it" data-r="4" style="left:50.00%;top:88.79%">teamwork</div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma &amp; FigJam, Claude Code, AI prototyping</p><p><b>Methods</b> Design &amp; UX research, field visits, usability testing</p><p><b>Craft</b> Interaction design, toolkit &amp; behavioural design</p></div><div><span class="side">Soft skills</span><p><b>Mindset</b> Storytelling, curiosity, asking better questions, teamwork</p></div></div></div>
+  </section>
 
   <section class="wrap" id="work">
     <div class="proj-list">
@@ -1605,6 +1643,9 @@ route();
   addEventListener('scroll',req,{passive:true}); addEventListener('resize',req); addEventListener('hashchange',()=>setTimeout(upd,60)); upd();
 })();
 
+// skills map: draw in when it scrolls into view
+(function(){const m=document.querySelector('.skmap'); if(!m) return;
+  new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){m.classList.add('in');o.disconnect()}}),{threshold:.3}).observe(m);})();
 // second thought hero: a 25-second single-camera film of the TL;DR, with the script as subtitles
 (function(){
   const fig=document.getElementById('stHero'); if(!fig) return;
