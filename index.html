@@ -1650,8 +1650,8 @@ route();
 })();
 
 // skills map: draw in when it scrolls into view
-// skills card: as it scrolls in, its top and bottom edges bulge outwards like a bubble,
-// then flatten and fade so the band melts into the page background
+// skills card: as it scrolls in, the box widens to the screen edges,
+// then its top and bottom fade so the band melts into the page background
 (function(){const c=document.querySelector('.skcard'); if(!c) return;
   const still=matchMedia('(prefers-reduced-motion: reduce)');
   const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
@@ -1662,11 +1662,11 @@ route();
     const W=c.offsetWidth, H=c.offsetHeight, B=parseFloat(getComputedStyle(c).paddingTop)-Math.min(72,Math.max(28,vw*.05));
     let t=1;
     if(!still.matches){const r=c.getBoundingClientRect();t=Math.min(1,Math.max(0,(vh-r.top)/(vh*.95)))}
-    // 1) plain rounded box  2) widens to the screen edges while top & bottom bulge  3) flattens and melts into the page
+    // 1) plain rounded box  2) widens to the screen edges with straight edges  3) melts into the page
     const g=parseFloat(getComputedStyle(c.parentElement).paddingLeft)||24;
     const edge=(vw-Math.min(vw,1320))/2+g;
     const open=sm(.2,.55,t), merge=sm(.6,1,t);
-    const bulge=Math.sin(Math.PI*sm(.2,.8,t));        // rises from flat, peaks mid-way, back to flat
+    const bulge=0;                                     // straight edges, no curve
     const x=edge*(1-open), rad=24*(1-open);
     const I=B*(1-merge*.999);
     const A=(B*.92)*bulge*(1-merge);
