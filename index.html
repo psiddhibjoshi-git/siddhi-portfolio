@@ -465,10 +465,25 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .stat{padding:20px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
 .stat .n{font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
-.stats.said{grid-template-columns:repeat(2,minmax(0,1fr))}
-.stat .sq{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:var(--fs-body);font-style:italic;color:var(--text)}
-.stat .sq small{display:block;margin-top:4px;font-size:var(--fs-small);font-style:normal;color:var(--muted)}
-@media (max-width:640px){.stats.said{grid-template-columns:1fr}}
+.voices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.voice{margin:0;padding:24px 24px 0 16px;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:20px}
+.voice.a{background:color-mix(in srgb,var(--powder) 60%,var(--bg))}
+.voice.b{background:var(--orange-tint)}
+.voice img{grid-row:1/3;align-self:end;display:block;width:100%;height:auto;transform-origin:50% 100%;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.voice:hover img{transform:rotate(-2.5deg) scale(1.03)}
+.voice blockquote{position:relative;margin:0;padding:16px 18px;border-radius:18px;background:var(--bg-raised);font-size:var(--fs-h3);line-height:1.35;color:var(--text);align-self:start;text-wrap:pretty}
+.voice blockquote::before{content:"";position:absolute;left:-13px;bottom:22px;width:14px;height:18px;background:var(--bg-raised);clip-path:polygon(100% 0,100% 100%,0 85%)}
+.voice figcaption{padding:16px 0 24px 4px;align-self:end;font-size:var(--fs-small);color:var(--text)}
+.voice figcaption b{display:block;margin-bottom:6px;font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);line-height:1;color:var(--orange-text);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.voices{grid-template-columns:1fr}}
+@media (max-width:480px){
+  .voice{padding:16px 16px 0;grid-template-columns:minmax(0,44%) minmax(0,1fr);row-gap:18px}
+  .voice blockquote{grid-column:1/-1;grid-row:1}
+  .voice blockquote::before{left:19%;bottom:-13px;width:18px;height:14px;clip-path:polygon(0 0,100% 0,40% 100%)}
+  .voice img{grid-row:2}
+  .voice figcaption{grid-row:2;padding:0 0 20px}
+}
+@media (prefers-reduced-motion:reduce){.voice:hover img{transform:none}}
 .found{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
 .found .stat{align-self:stretch}
 .found .n{margin-top:12px}
@@ -1147,11 +1162,11 @@ td.k{font-weight:600}
       <div class="cs-sec" id="u-problem" data-toc="The problem">
         <span class="lbl">The problem</span>
         <h2>Shop owners can see what's happening in their stores, but they cannot effectively manage what happens in their absence.</h2>
-        <div class="stats said">
-          <div class="stat"><div class="n"><span class="count" data-to="50">50</span>%</div><p>of owners check CCTV a few times a day</p><p class="sq">“Even there [on vacation], I used to check CCTV.”<small>Saritha</small></p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="41">41</span>%</div><p>spend 40%+ of a break on business calls</p><p class="sq">“Death and the customer have no fixed time.”<small>Sanjay</small></p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="35">35</span>%</div><p>still use registers and bill books</p><p class="sq">“Right now everything is manual. It is challenging.”<small>Saritha</small></p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="43">43</span>%</div><p>say their business is too seasonal to leave</p><p class="sq">“I keep getting lectures from my brother, from my friends, that I have to take a break.”<small>Saritha</small></p></div>
+        <div class="voices">
+          <figure class="voice a"><img src="img/un-50.webp" width="480" height="620" alt="Drawing of a smiling shop owner with wavy hair"><blockquote>“Even there [on vacation], I used to check CCTV.”</blockquote><figcaption><b><span class="count" data-to="50">50</span>%</b>of owners check CCTV a few times a day</figcaption></figure>
+          <figure class="voice b"><img src="img/un-41.webp" width="480" height="541" alt="Drawing of a young shop owner in glasses"><blockquote>“Death and the customer have no fixed time.”</blockquote><figcaption><b><span class="count" data-to="41">41</span>%</b>spend 40%+ of a break on business calls</figcaption></figure>
+          <figure class="voice b"><img src="img/un-43.webp" width="480" height="513" alt="Drawing of a shop owner with a bindi, looking up"><blockquote>“I keep getting lectures from my brother, from my friends, that I have to take a break.”</blockquote><figcaption><b><span class="count" data-to="43">43</span>%</b>say their business is too seasonal to leave</figcaption></figure>
+          <figure class="voice a"><img src="img/un-35.webp" width="480" height="581" alt="Drawing of an older shop owner with a moustache"><blockquote>“Right now everything is manual. It is challenging.”</blockquote><figcaption><b><span class="count" data-to="35">35</span>%</b>still use registers and bill books</figcaption></figure>
         </div>
         <p>The core problem isn't a lack of visibility, but <b>a lack of confidence in the store's ability to function independently.</b></p>
       </div>
