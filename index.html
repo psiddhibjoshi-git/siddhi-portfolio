@@ -456,7 +456,6 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .cs-main{min-width:0;display:grid;gap:clamp(64px,8vw,100px)}
 .cs-sec{scroll-margin-top:90px;display:grid;gap:20px}
 .cs-sec > h2{font-size:var(--fs-h2);max-width:24ch}
-.subh{font-size:var(--fs-sub);margin-top:clamp(20px,3vw,36px)}
 .cs-sec > p,.cs-sec .prose{font-size:var(--fs-lead);max-width:64ch}
 /* Unplug: text runs the full column, level with the cards */
 [data-page="unplug"] :is(.cs-sec > h2,.cs-sec > p,.pq,.note,.hmw p.big){max-width:none;text-wrap:pretty}
@@ -1161,13 +1160,6 @@ td.k{font-weight:600}
           <div class="stat"><div class="n"><span class="count" data-to="43">43</span>%</div><p>say their business is too seasonal to leave</p><p class="sq">“I keep getting lectures from my brother, from my friends, that I have to take a break.”<small>Saritha</small></p></div>
         </div>
         <p>The core problem isn't a lack of visibility, but <b>a lack of confidence in the store's ability to function independently.</b></p>
-        <h3 class="subh">Four findings, one root: trust.</h3>
-        <div class="ins">
-          <div class="card"><span class="num">1</span><h3>Watching isn't the same as trusting</h3><p>Owners use CCTV as a stand-in for trust: punctuality, how customers are handled, whether work gets done. It reassures, but doesn't give control.</p><p class="so"><b>So:</b> raise employee accountability so owners feel assured without surveillance.</p></div>
-          <div class="card"><span class="num">2</span><h3>“Nazar hati, durghatna ghati”</h3><p>Look away, and disaster strikes. Owners avoid travel for fear of losing control.</p><p class="so"><b>So:</b> keep owners connected through trust, without hovering.</p></div>
-          <div class="card"><span class="num">3</span><h3>The owner is the system</h3><p>Staff struggle with existing tools, so stock and billing stay manual, and every question goes back to the owner.</p><p class="so"><b>So:</b> make the employee side dead simple, a bridge from paper habits.</p></div>
-          <div class="card"><span class="num">4</span><h3>It's the unexpected that scares them</h3><p>Owners can plan for a normal day, not a strange one. Staff aren't empowered to handle it.</p><p class="so"><b>So:</b> set up escalation paths and delegated decisions.</p></div>
-        </div>
       </div>
 
       <div class="cs-sec" id="u-process" data-toc="Process">
@@ -1184,9 +1176,9 @@ td.k{font-weight:600}
         <span class="lbl">Meet the owners</span>
         <h2>Same four problems, three different shapes.</h2>
         <div class="persona-row">
-          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Suresh Singh <small>53</small></h3><dl><dt>Who</dt><dd>Established shop, sticks to the old-school way</dd><dt>Held back by</dt><dd>Systems only he understands <span class="fchip">F3</span></dd><dt>Needs</dt><dd>A simple way to hand work to staff without overhauling things</dd></dl></div>
-          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Sanjana Mathur <small>48</small></h3><dl><dt>Who</dt><dd>Loves being in the shop, constantly worries about it</dd><dt>Held back by</dt><dd>Can't stop checking in, even when away <span class="fchip">F1</span><span class="fchip">F2</span></dd><dt>Needs</dt><dd>Confidence the shop is fine without watching it</dd></dl></div>
-          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Rohan Kumar <small>35</small></h3><dl><dt>Who</dt><dd>Recently joined the family business</dd><dt>Held back by</dt><dd>Breaks depend on a family member being free <span class="fchip">F2</span><span class="fchip">F4</span></dd><dt>Needs</dt><dd>A backup that isn't a person he has to ask</dd></dl></div>
+          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Suresh Singh <small>53</small></h3><dl><dt>Who</dt><dd>Established shop, sticks to the old-school way</dd><dt>Held back by</dt><dd>Systems only he understands</dd><dt>Needs</dt><dd>A simple way to hand work to staff without overhauling things</dd></dl></div>
+          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Sanjana Mathur <small>48</small></h3><dl><dt>Who</dt><dd>Loves being in the shop, constantly worries about it</dd><dt>Held back by</dt><dd>Can't stop checking in, even when away</dd><dt>Needs</dt><dd>Confidence the shop is fine without watching it</dd></dl></div>
+          <div class="card persona"><div class="ph"><span class="hand">your drawing</span></div><h3>Rohan Kumar <small>35</small></h3><dl><dt>Who</dt><dd>Recently joined the family business</dd><dt>Held back by</dt><dd>Breaks depend on a family member being free</dd><dt>Needs</dt><dd>A backup that isn't a person he has to ask</dd></dl></div>
         </div>
       </div>
 
@@ -1198,21 +1190,21 @@ td.k{font-weight:600}
         <span class="lbl">Key decisions</span>
         <h2>What we chose, and what it cost.</h2>
         <div class="dec">
-          <div class="d"><span class="num">1</span><div><h3>Two apps, not one</h3><div class="ctb"><div><b>Chose</b>Separate owner and employee interfaces.</div><div><b>Because</b>The problem lives with employees as much as owners. An owner-only dashboard is just a better CCTV. <span class="fchip">F1</span></div><div><b>Tradeoff</b>Twice the design work, and both sides must adopt it. <span class="tbd">why it was worth it</span></div></div></div></div>
-          <div class="d"><span class="num">2</span><div><h3>Accountability over surveillance</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. task check-ins + end-of-day summaries</span> instead of live monitoring.</div><div><b>Because</b>Watching didn't build trust, and owners wanted control without hovering. <span class="fchip">F1</span><span class="fchip">F2</span></div><div><b>Tradeoff</b>Less real-time visibility. <span class="tbd">how you handled it</span></div></div></div></div>
-          <div class="d"><span class="num">3</span><div><h3>Decide who handles what, before the owner leaves</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. pre-assigned decisions + escalation setup</span></div><div><b>Because</b>Calls kept coming because no one else was allowed to decide. <span class="fchip">F4</span></div><div><b>Tradeoff</b><span class="tbd">setup effort; owners let go of some decisions</span></div></div></div></div>
-          <div class="d"><span class="num">4</span><div><h3>Simple enough for paper-first staff</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. big actions, minimal typing, local language</span></div><div><b>Because</b>Staff struggle with existing tools. <span class="fchip">F3</span></div><div><b>Tradeoff</b><span class="tbd">fewer features than Tally or Marg</span></div></div></div></div>
+          <div class="d"><span class="num">1</span><div><h3>Two apps, not one</h3><div class="ctb"><div><b>Chose</b>Separate owner and employee interfaces.</div><div><b>Because</b>The problem lives with employees as much as owners. An owner-only dashboard is just a better CCTV.</div><div><b>Tradeoff</b>Twice the design work, and both sides must adopt it. <span class="tbd">why it was worth it</span></div></div></div></div>
+          <div class="d"><span class="num">2</span><div><h3>Accountability over surveillance</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. task check-ins + end-of-day summaries</span> instead of live monitoring.</div><div><b>Because</b>Watching didn't build trust, and owners wanted control without hovering.</div><div><b>Tradeoff</b>Less real-time visibility. <span class="tbd">how you handled it</span></div></div></div></div>
+          <div class="d"><span class="num">3</span><div><h3>Decide who handles what, before the owner leaves</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. pre-assigned decisions + escalation setup</span></div><div><b>Because</b>Calls kept coming because no one else was allowed to decide.</div><div><b>Tradeoff</b><span class="tbd">setup effort; owners let go of some decisions</span></div></div></div></div>
+          <div class="d"><span class="num">4</span><div><h3>Simple enough for paper-first staff</h3><div class="ctb"><div><b>Chose</b><span class="tbd">e.g. big actions, minimal typing, local language</span></div><div><b>Because</b>Staff struggle with existing tools.</div><div><b>Tradeoff</b><span class="tbd">fewer features than Tally or Marg</span></div></div></div></div>
         </div>
         <p class="note"><b>Add if you have it:</b> one "I first tried X, it didn't work" moment.</p>
       </div>
 
       <div class="cs-sec" id="u-final" data-toc="Final design">
         <span class="lbl">Final design</span>
-        <h2>Three features, three findings.</h2>
+        <h2>Three features, three problems.</h2>
         <div class="feat">
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers F1</span></div>
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers F4</span></div>
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers F3</span></div>
+          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: constant CCTV checks</span></div>
+          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: calls during breaks</span></div>
+          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: registers and bill books</span></div>
           <div class="card"><div class="ph"><span class="hand">IA, only if it shows how the two apps split work</span></div><h3>How the two apps split responsibility</h3><p><span class="tbd">optional</span></p></div>
         </div>
       </div>
@@ -1220,12 +1212,12 @@ td.k{font-weight:600}
       <div class="cs-sec" id="u-measure" data-toc="Success">
         <span class="lbl">How I'd measure success</span>
         <h2>Success is owners switching off, not downloads.</h2>
-        <div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>What it would show</th><th>Finding</th></tr></thead><tbody>
-          <tr><td class="k">Days off owners take per month</td><td>They actually take breaks</td><td>F2</td></tr>
-          <tr><td class="k">CCTV checks per day while away</td><td>Less watching, more trust</td><td>F1</td></tr>
-          <tr><td class="k">Calls to the owner during a break</td><td>Staff handle surprises alone</td><td>F4</td></tr>
-          <tr><td class="k">Tasks staff finish without help</td><td>The employee side is simple enough</td><td>F3</td></tr>
-          <tr><td class="k">Owners and staff using it after a month</td><td>It fits their routine</td><td>All</td></tr>
+        <div class="tbl-wrap"><table><thead><tr><th>Metric</th><th>What it would show</th></tr></thead><tbody>
+          <tr><td class="k">Days off owners take per month</td><td>They actually take breaks</td></tr>
+          <tr><td class="k">CCTV checks per day while away</td><td>Less watching, more trust</td></tr>
+          <tr><td class="k">Calls to the owner during a break</td><td>Staff handle surprises alone</td></tr>
+          <tr><td class="k">Tasks staff finish without help</td><td>The employee side is simple enough</td></tr>
+          <tr><td class="k">Owners and staff using it after a month</td><td>It fits their routine</td></tr>
         </tbody></table></div>
       </div>
 
