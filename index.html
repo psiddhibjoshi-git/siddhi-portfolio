@@ -455,6 +455,8 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .cs-sec{scroll-margin-top:90px;display:grid;gap:20px}
 .cs-sec > h2{font-size:var(--fs-h2);max-width:24ch}
 .cs-sec > p,.cs-sec .prose{max-width:64ch}
+/* Unplug: text runs the full column, level with the cards */
+[data-page="unplug"] :is(.cs-sec > h2,.cs-sec > p,.pq,.note,.hmw p.big){max-width:none;text-wrap:pretty}
 .lbl{font-family:var(--f-display);font-size:var(--fs-small);letter-spacing:0;color:var(--accent);font-weight:500}
 .cons{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
 .cons li{padding:.45em .9em;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-size:var(--fs-small)}
