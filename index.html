@@ -466,6 +466,10 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
 .stat{padding:20px;border-radius:16px;background:var(--paper);border:1px solid var(--line)}
 .stat .n{font-family:var(--f-display);font-weight:700;font-size:var(--fs-h2);line-height:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats.said{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat .sq{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:var(--fs-body);font-style:italic;color:var(--text)}
+.stat .sq small{display:block;margin-top:4px;font-size:var(--fs-small);font-style:normal;color:var(--muted)}
+@media (max-width:640px){.stats.said{grid-template-columns:1fr}}
 .found{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px}
 .found .stat{align-self:stretch}
 .found .n{margin-top:12px}
@@ -1150,20 +1154,19 @@ td.k{font-weight:600}
       <div class="cs-sec" id="u-problem" data-toc="The problem">
         <span class="lbl">The problem</span>
         <h2>Shop owners can see what's happening in their stores, but they cannot effectively manage what happens in their absence.</h2>
-        <div class="stats">
-          <div class="stat"><div class="n"><span class="count" data-to="50">50</span>%</div><p>of owners check CCTV a few times a day</p></div>
-          <div class="stat"><div class="n"><span class="tbd">41%</span></div><p>spend 40%+ of a break on business calls</p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="35">35</span>%</div><p>still use registers and bill books</p></div>
-          <div class="stat"><div class="n"><span class="count" data-to="43">43</span>%</div><p>say their business is too seasonal to leave</p></div>
+        <div class="stats said">
+          <div class="stat"><div class="n"><span class="count" data-to="50">50</span>%</div><p>of owners check CCTV a few times a day</p><p class="sq">“Even there [on vacation], I used to check CCTV.”<small>Saritha</small></p></div>
+          <div class="stat"><div class="n"><span class="tbd">41%</span></div><p>spend 40%+ of a break on business calls</p><p class="sq">“Death and the customer have no fixed time.”<small>Sanjay</small></p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="35">35</span>%</div><p>still use registers and bill books</p><p class="sq">“Right now everything is manual. It is challenging.”<small>Saritha</small></p></div>
+          <div class="stat"><div class="n"><span class="count" data-to="43">43</span>%</div><p>say their business is too seasonal to leave</p><p class="sq">“I keep getting lectures from my brother, from my friends, that I have to take a break.”<small>Saritha</small></p></div>
         </div>
-        <p class="pq">“Half the time I used to be on the app or on the CCTV.”<cite>Rajnish, shop owner</cite></p>
         <p>The core problem isn't a lack of visibility, but <b>a lack of confidence in the store's ability to function independently.</b></p>
         <h3 class="subh">Four findings, one root: trust.</h3>
         <div class="ins">
-          <div class="card"><span class="num">1</span><h3>Watching isn't the same as trusting</h3><p>Owners use CCTV as a stand-in for trust: punctuality, how customers are handled, whether work gets done. It reassures, but doesn't give control.</p><p class="q">“Even there [on vacation], I used to check CCTV.”<small>Saritha</small></p><p class="so"><b>So:</b> raise employee accountability so owners feel assured without surveillance.</p></div>
-          <div class="card"><span class="num">2</span><h3>“Nazar hati, durghatna ghati”</h3><p>Look away, and disaster strikes. Owners avoid travel for fear of losing control.</p><p class="q">“I keep getting lectures from my brother, from my friends, that I have to take a break.”<small>Saritha</small></p><p class="so"><b>So:</b> keep owners connected through trust, without hovering.</p></div>
-          <div class="card"><span class="num">3</span><h3>The owner is the system</h3><p>Staff struggle with existing tools, so stock and billing stay manual, and every question goes back to the owner.</p><p class="q">“Right now everything is manual. It is challenging.”<small>Saritha</small></p><p class="so"><b>So:</b> make the employee side dead simple, a bridge from paper habits.</p></div>
-          <div class="card"><span class="num">4</span><h3>It's the unexpected that scares them</h3><p>Owners can plan for a normal day, not a strange one. Staff aren't empowered to handle it.</p><p class="q">“Death and the customer have no fixed time.”<small>Sanjay</small></p><p class="so"><b>So:</b> set up escalation paths and delegated decisions.</p></div>
+          <div class="card"><span class="num">1</span><h3>Watching isn't the same as trusting</h3><p>Owners use CCTV as a stand-in for trust: punctuality, how customers are handled, whether work gets done. It reassures, but doesn't give control.</p><p class="so"><b>So:</b> raise employee accountability so owners feel assured without surveillance.</p></div>
+          <div class="card"><span class="num">2</span><h3>“Nazar hati, durghatna ghati”</h3><p>Look away, and disaster strikes. Owners avoid travel for fear of losing control.</p><p class="so"><b>So:</b> keep owners connected through trust, without hovering.</p></div>
+          <div class="card"><span class="num">3</span><h3>The owner is the system</h3><p>Staff struggle with existing tools, so stock and billing stay manual, and every question goes back to the owner.</p><p class="so"><b>So:</b> make the employee side dead simple, a bridge from paper habits.</p></div>
+          <div class="card"><span class="num">4</span><h3>It's the unexpected that scares them</h3><p>Owners can plan for a normal day, not a strange one. Staff aren't empowered to handle it.</p><p class="so"><b>So:</b> set up escalation paths and delegated decisions.</p></div>
         </div>
       </div>
 
