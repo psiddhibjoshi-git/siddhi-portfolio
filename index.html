@@ -365,6 +365,7 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .sk-pt-lab.lft{right:calc(100% + 6px);top:50%;translate:0 -50%}
 .sk-pt-lab.rgt{left:calc(100% + 6px);top:50%;translate:0 -50%}
 .sk-pt-lab.btm{top:calc(100% + 2px);left:50%;translate:-50% 0}
+.sk-pt-lab.up{bottom:calc(100% + 2px);left:50%;translate:-50% 0}
 .sk-pt.logo{width:46px;height:46px}
 .sk-pt-logo{width:40px;height:40px;border-radius:10px;background:var(--bg-sunken);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .sk-pt-logo img{width:32px;height:32px;object-fit:contain}
@@ -1011,7 +1012,7 @@ td.k{font-weight:600}
         const a = Math.PI * (1 - (i + 1) / (n + 1));
         const x = 500 + r * Math.cos(a), y = 440 + (up ? -1 : 1) * r * Math.sin(a);
         const deg = a * 180 / Math.PI;
-        const side = deg > 125 ? 'lft' : deg < 55 ? 'rgt' : 'btm';
+        const side = deg > 125 ? 'lft' : deg < 55 ? 'rgt' : (up ? 'up' : 'btm');
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'sk-pt' + (s.logo ? ' logo' : ''); b.dataset.r = ring;
         b.style.left = (x / 10).toFixed(2) + '%'; b.style.top = (y / 6.6).toFixed(2) + '%';
