@@ -375,24 +375,26 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 .sk-pt:hover .sk-pt-dot,.sk-pt:focus-visible .sk-pt-dot{transform:scale(1.4)}
 .sk-pt:hover .sk-pt-lab,.sk-pt:focus-visible .sk-pt-lab{color:var(--orange-text)}
 .sk-pt:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
-html.pola-open{overflow:hidden}
-.pola-wrap{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .2s}
-.pola-wrap[hidden]{display:none}
-.pola-wrap.on{opacity:1}
-.pola-back{position:absolute;inset:0;background:rgba(26,26,26,.45)}
-.pola{position:relative;margin:0;width:min(340px,86vw);background:#fff;padding:14px 14px 0;border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.12);transform:rotate(-2deg) scale(.94);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
-.pola-wrap.on .pola{transform:rotate(-2deg) scale(1)}
+.pola{position:fixed;z-index:200;margin:0;width:210px;background:#fff;padding:9px 9px 0;border-radius:3px;box-shadow:0 22px 44px -18px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.12);pointer-events:none;opacity:0;transform:rotate(-2deg) scale(.96);transition:opacity .18s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.pola[hidden]{display:none}
+.pola.on{opacity:1;transform:rotate(-2deg) scale(1)}
 .pola-img{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--hatch) 0 10px,transparent 10px 20px),#E9E7E2;display:grid;place-items:center;overflow:hidden}
+.pola-img .hand{font-size:var(--fs-mini)}
 .pola-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .pola-img.has img{opacity:1}
 .pola-img.has .hand{display:none}
-.pola figcaption{display:grid;gap:4px;min-height:84px;padding:14px 6px 18px;align-content:center}
-.pola-k{font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);color:var(--orange-text)}
-.pola-t{font-size:var(--fs-body);color:var(--text);line-height:1.4}
-.pola-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--text);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
-.pola-x:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+.pola figcaption{display:grid;gap:2px;min-height:58px;padding:9px 4px 12px;align-content:center}
+.pola-k{font-family:var(--f-display);font-weight:500;font-size:var(--fs-mini);color:var(--orange-text)}
+.pola-t{font-size:var(--fs-small);color:var(--text);line-height:1.35}
+.sk-mk{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;display:grid;place-items:center}
+.sk-mk-dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.sk-mk-lab{position:absolute;white-space:nowrap;font-size:var(--fs-small);color:var(--text-muted);background:var(--bg-sunken);padding:0 5px;border-radius:4px;line-height:1.4}
+.sk-mk-lab.lft{right:calc(100% + 4px);top:50%;translate:0 -50%}
+.sk-mk-lab.rgt{left:calc(100% + 4px);top:50%;translate:0 -50%}
+.sk-mk-lab.up{bottom:calc(100% + 4px);left:50%;translate:-50% 0}
+@media (max-width:720px){.sk-mk-lab{display:none}.sk-mk,.sk-mk-dot{width:7px;height:7px}}
 @media (max-width:720px){.sk-pt.logo{width:32px;height:32px}.sk-pt-logo{width:28px;height:28px;border-radius:7px}.sk-pt-logo img{width:22px;height:22px}.sk-pt{width:24px;height:24px}.sk-pt-dot{width:10px;height:10px}.sk-pt-lab{font-size:var(--fs-mini);white-space:normal;width:max-content;max-width:76px;text-align:center;line-height:1.2}.sk-pt-lab.lft,.sk-pt-lab.rgt,.sk-pt.logo .sk-pt-lab.lft,.sk-pt.logo .sk-pt-lab.rgt{right:auto;left:50%;top:calc(100% + 2px);translate:-50% 0}}
-@media (prefers-reduced-motion:reduce){.pola,.pola-wrap.on .pola{transform:rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.pola,.pola.on{transform:rotate(-2deg);transition:none}}
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .skill{padding:24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
@@ -976,7 +978,7 @@ td.k{font-weight:600}
   </dialog>
 
   <section class="wrap skills-sec" id="skills" aria-label="Skills">
-    <div class="skcard"><div class="skmap" role="group" aria-label="Hard skills above the line: tools (Figma, Claude Code, Google AI Studio, Adobe Illustrator), methods (design and UX research, field visits, usability testing). Soft skills below the line: collaboration, curiosity, storytelling and leadership. Each tool and soft skill opens a photo."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/></svg><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Methods</b></div><div class="lab it" data-r="2" style="left:50.00%;top:30.30%">design &amp; UX research</div><div class="lab it" data-r="2" style="left:28.40%;top:48.18%">field visits</div><div class="lab it" data-r="2" style="left:71.60%;top:48.18%">usability testing</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Hard skills</b></div><div class="lab ttl" data-r="4" style="left:50.00%;top:78.00%"><b>Soft skills</b></div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma, Claude Code, Google AI Studio, Adobe Illustrator</p><p><b>Methods</b> Design &amp; UX research, field visits, usability testing</p></div><div><span class="side">Soft skills</span><p>Collaboration, curiosity, storytelling, leadership</p></div></div></div>
+    <div class="skcard"><div class="skmap" role="group" aria-label="Hard skills above the line: tools (Figma, Claude Code, Google AI Studio, Adobe Illustrator), strategy (product strategy, user research, service design, system logic, framework design) and craft (end-to-end product design, interaction design, design systems, branding). Soft skills below the line: collaboration, curiosity, storytelling and leadership. Each tool and soft skill opens a photo."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/></svg><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Strategy</b></div><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab ttl" data-r="4" style="left:50.00%;top:78.00%"><b>Soft skills</b></div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma, Claude Code, Google AI Studio, Adobe Illustrator</p><p><b>Strategy</b> Product strategy, user research, service design, system logic, framework design</p><p><b>Craft</b> End-to-end product design, interaction design, design systems, branding</p></div><div><span class="side">Soft skills</span><p>Collaboration, curiosity, storytelling, leadership</p></div></div></div>
   </section>
   <script>
   /* ============================================================
@@ -1002,6 +1004,9 @@ td.k{font-weight:600}
     { name: "Storytelling",  image: "img/skills/storytelling.jpg",  caption: "✎ one line about this photo" },
     { name: "Leadership",    image: "img/skills/leadership.jpg",    caption: "✎ one line about this photo" },
   ];
+  // Skills on the middle ring (Strategy) and the inner circle (Craft). Names only, no pop-up.
+  const STRATEGY = ["Product strategy", "User research", "Service design", "System logic", "Framework design"];
+  const CRAFT    = ["End-to-end product design", "Interaction design", "Design systems", "Branding"];
   /* ===== end of text to edit ===== */
   (function(){
     const map = document.querySelector('#skills .skmap'); if (!map) return;
@@ -1016,50 +1021,74 @@ td.k{font-weight:600}
         const b = document.createElement('button');
         b.type = 'button'; b.className = 'sk-pt' + (s.logo ? ' logo' : ''); b.dataset.r = ring;
         b.style.left = (x / 10).toFixed(2) + '%'; b.style.top = (y / 6.6).toFixed(2) + '%';
-        b.setAttribute('aria-haspopup', 'dialog');
         b.innerHTML = (s.logo ? '<span class="sk-pt-logo" aria-hidden="true"><img alt=""></span>' : '<span class="sk-pt-dot" aria-hidden="true"></span>')
           + '<span class="sk-pt-lab ' + side + '"></span>';
         if (s.logo) b.querySelector('img').src = s.logo;
         b.querySelector('.sk-pt-lab').textContent = s.name;
-        b.addEventListener('click', () => openPola(s, b));
+        hookPola(b, s);
         map.appendChild(b);
       });
     }
-    place(TOOLS, 400, true, '3');
-    place(SOFT_SKILLS, 200, false, '4');
+    // plain dots with names for the Strategy ring and the Craft circle
+    function mark(list, r, ring, sides){
+      const n = list.length;
+      list.forEach((name, i) => {
+        const a = Math.PI * (1 - (i + 1) / (n + 1));
+        const x = 500 + r * Math.cos(a), y = 440 - r * Math.sin(a);
+        const m = document.createElement('span');
+        m.className = 'sk-mk'; m.dataset.r = ring;
+        m.style.left = (x / 10).toFixed(2) + '%'; m.style.top = (y / 6.6).toFixed(2) + '%';
+        m.innerHTML = '<span class="sk-mk-dot" aria-hidden="true"></span><span class="sk-mk-lab ' + sides[i] + '"></span>';
+        m.querySelector('.sk-mk-lab').textContent = name;
+        map.appendChild(m);
+      });
+    }
 
-    // Polaroid pop-up, kept outside the skills card so nothing clips it
-    const wrap = document.createElement('div');
-    wrap.className = 'pola-wrap'; wrap.hidden = true;
-    wrap.innerHTML = '<div class="pola-back"></div><figure class="pola" role="dialog" aria-modal="true" aria-labelledby="polaName">'
-      + '<button type="button" class="pola-x" aria-label="Close">&times;</button>'
-      + '<div class="pola-img"><img alt=""><span class="hand">photo coming soon</span></div>'
-      + '<figcaption><span class="pola-k" id="polaName"></span><span class="pola-t"></span></figcaption></figure>';
-    document.body.appendChild(wrap);
-    const img = wrap.querySelector('img'), box = wrap.querySelector('.pola-img'), x = wrap.querySelector('.pola-x');
+    // Polaroid that floats next to the hovered dot or logo
+    const card = document.createElement('figure');
+    card.className = 'pola'; card.hidden = true; card.setAttribute('aria-hidden', 'true');
+    card.innerHTML = '<div class="pola-img"><img alt=""><span class="hand">photo coming soon</span></div>'
+      + '<figcaption><span class="pola-k"></span><span class="pola-t"></span></figcaption>';
+    document.body.appendChild(card);
+    const img = card.querySelector('img'), box = card.querySelector('.pola-img');
     img.addEventListener('load', () => box.classList.add('has'));
     img.addEventListener('error', () => box.classList.remove('has'));
-    let back = null;
-    function openPola(s, from){
-      back = from;
-      box.classList.remove('has'); img.removeAttribute('src');
-      img.alt = s.name + ': proof photo';
-      if (s.image) img.src = s.image;
-      wrap.querySelector('.pola-k').textContent = s.name;
-      const t = wrap.querySelector('.pola-t'); t.textContent = s.caption.replace(/^✎\s*/, '');
-      t.classList.toggle('tbd', /^✎/.test(s.caption));
-      wrap.hidden = false; document.documentElement.classList.add('pola-open');
-      requestAnimationFrame(() => wrap.classList.add('on')); x.focus();
+    let cur = null;
+    function showPola(s, el){
+      if (cur !== el){
+        box.classList.remove('has'); img.removeAttribute('src');
+        if (s.image) img.src = s.image;
+        card.querySelector('.pola-k').textContent = s.name;
+        const t = card.querySelector('.pola-t'); t.textContent = s.caption.replace(/^✎\s*/, '');
+        t.classList.toggle('tbd', /^✎/.test(s.caption));
+      }
+      cur = el; card.hidden = false;
+      const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, gap = 14, vw = innerWidth, vh = innerHeight;
+      let left = r.right + gap;
+      if (left + w > vw - 8) left = r.left - gap - w;
+      if (left < 8) left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+      let top = r.top + r.height / 2 - h / 2;
+      top = Math.min(Math.max(8, top), vh - h - 8);
+      card.style.left = left + 'px'; card.style.top = top + 'px';
+      requestAnimationFrame(() => card.classList.add('on'));
     }
-    function closePola(){
-      if (wrap.hidden) return;
-      wrap.classList.remove('on'); document.documentElement.classList.remove('pola-open');
-      setTimeout(() => { wrap.hidden = true; }, 200);
-      if (back) back.focus();
+    function hidePola(){ cur = null; card.classList.remove('on'); card.hidden = true; }
+    const touch = matchMedia('(hover: none)');
+    function hookPola(b, s){
+      b.addEventListener('mouseenter', () => { if (!touch.matches) showPola(s, b); });
+      b.addEventListener('mouseleave', () => { if (!touch.matches) hidePola(); });
+      b.addEventListener('focus', () => showPola(s, b));
+      b.addEventListener('blur', hidePola);
+      b.addEventListener('click', e => { e.stopPropagation(); if (cur === b && touch.matches) hidePola(); else showPola(s, b); });
     }
-    x.addEventListener('click', closePola);
-    wrap.querySelector('.pola-back').addEventListener('click', closePola);
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePola(); });
+    document.addEventListener('click', () => { if (cur) hidePola(); });
+    addEventListener('scroll', () => { if (cur) hidePola(); }, {passive: true});
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePola(); });
+
+    place(TOOLS, 400, true, '3');
+    place(SOFT_SKILLS, 200, false, '4');
+    mark(STRATEGY, 300, '2', ['lft', 'lft', 'up', 'rgt', 'rgt']);
+    mark(CRAFT, 200, '1', ['lft', 'lft', 'rgt', 'rgt']);
   })();
   </script>
 
