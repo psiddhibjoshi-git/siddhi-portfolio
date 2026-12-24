@@ -358,6 +358,43 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
   .sk-list p b{display:block;font-family:var(--f-display);font-weight:600;color:var(--text)}
 }
 @media (prefers-reduced-motion:reduce){.skmap [data-r]{opacity:1;transform:none;transition:none}.skmap .pulse{animation:none;opacity:0}}
+/* soft-skill dots and their Polaroid pop-up */
+.sk-pt{position:absolute;width:30px;height:30px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
+.sk-pt-dot{width:13px;height:13px;border-radius:50%;background:var(--orange);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sk-pt-lab{position:absolute;white-space:nowrap;font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);color:var(--text);transition:color .2s}
+.sk-pt-lab.lft{right:calc(100% + 6px);top:50%;translate:0 -50%}
+.sk-pt-lab.rgt{left:calc(100% + 6px);top:50%;translate:0 -50%}
+.sk-pt-lab.btm{top:calc(100% + 2px);left:50%;translate:-50% 0}
+.sk-pt-lab.up{bottom:calc(100% + 2px);left:50%;translate:-50% 0}
+.sk-pt.logo{width:46px;height:46px}
+.sk-pt-logo{width:40px;height:40px;border-radius:10px;background:var(--bg-sunken);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sk-pt-logo img{width:32px;height:32px;object-fit:contain}
+
+.sk-pt.logo .sk-pt-lab.lft{right:calc(100% + 8px)}.sk-pt.logo .sk-pt-lab.rgt{left:calc(100% + 8px)}
+.sk-pt:hover .sk-pt-logo,.sk-pt:focus-visible .sk-pt-logo{transform:scale(1.15)}
+.sk-pt:hover .sk-pt-dot,.sk-pt:focus-visible .sk-pt-dot{transform:scale(1.4)}
+.sk-pt:hover .sk-pt-lab,.sk-pt:focus-visible .sk-pt-lab{color:var(--orange-text)}
+.sk-pt:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+.pola{position:fixed;z-index:200;margin:0;width:210px;background:#fff;padding:9px 9px 0;border-radius:3px;box-shadow:0 22px 44px -18px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.12);pointer-events:none;opacity:0;transform:rotate(-2deg) scale(.96);transition:opacity .18s,transform .25s cubic-bezier(.3,1.4,.5,1)}
+.pola[hidden]{display:none}
+.pola.on{opacity:1;transform:rotate(-2deg) scale(1)}
+.pola-img{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--hatch) 0 10px,transparent 10px 20px),#E9E7E2;display:grid;place-items:center;overflow:hidden}
+.pola-img .hand{font-size:var(--fs-mini)}
+.pola-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.pola-img.has img{opacity:1}
+.pola-img.has .hand{display:none}
+.pola figcaption{display:grid;gap:2px;min-height:58px;padding:9px 4px 12px;align-content:center}
+.pola-k{font-family:var(--f-display);font-weight:500;font-size:var(--fs-mini);color:var(--orange-text)}
+.pola-t{font-size:var(--fs-small);color:var(--text);line-height:1.35}
+.sk-mk{position:absolute;transform:translate(-50%,-50%);width:9px;height:9px;display:grid;place-items:center}
+.sk-mk-dot{width:9px;height:9px;border-radius:50%;background:var(--orange)}
+.sk-mk-lab{position:absolute;white-space:nowrap;font-size:var(--fs-small);color:var(--text-muted);background:var(--bg-sunken);padding:0 5px;border-radius:4px;line-height:1.4}
+.sk-mk-lab.lft{right:calc(100% + 4px);top:50%;translate:0 -50%}
+.sk-mk-lab.rgt{left:calc(100% + 4px);top:50%;translate:0 -50%}
+.sk-mk-lab.up{bottom:calc(100% + 4px);left:50%;translate:-50% 0}
+@media (max-width:720px){.sk-mk-lab{display:none}.sk-mk,.sk-mk-dot{width:7px;height:7px}}
+@media (max-width:720px){.sk-pt.logo{width:32px;height:32px}.sk-pt-logo{width:28px;height:28px;border-radius:7px}.sk-pt-logo img{width:22px;height:22px}.sk-pt{width:24px;height:24px}.sk-pt-dot{width:10px;height:10px}.sk-pt-lab{font-size:var(--fs-mini);white-space:normal;width:max-content;max-width:76px;text-align:center;line-height:1.2}.sk-pt-lab.lft,.sk-pt-lab.rgt,.sk-pt.logo .sk-pt-lab.lft,.sk-pt.logo .sk-pt-lab.rgt{right:auto;left:50%;top:calc(100% + 2px);translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){.pola,.pola.on{transform:rotate(-2deg);transition:none}}
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .skill{padding:24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
@@ -534,6 +571,25 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
 details.d-open{margin-top:6px}
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .feat .card .ph{min-height:200px}
+.unv{display:grid;gap:clamp(32px,5vw,56px);margin-top:12px}
+.unv + .unv{margin-top:clamp(40px,6vw,72px)}
+.unv-list{display:grid;gap:clamp(56px,8vw,104px)}
+.unv-step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.unv-step.flip .unv-media{order:-1}
+.unv-text{display:grid;gap:12px;align-content:center}
+.unv-k{display:flex;gap:10px;align-items:baseline;font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);color:var(--muted)}
+.unv-k .num{font-family:var(--f-mono);color:var(--accent)}
+.unv-text h3{font-size:var(--fs-h3);line-height:1.35;max-width:26ch;text-wrap:pretty}
+.unv-text .unv-p{font-size:var(--fs-body);color:var(--muted);max-width:44ch;text-wrap:pretty}
+.unv-media{display:grid;place-items:center;padding:clamp(28px,5vw,56px) 24px;border-radius:20px;background:#F5F5F4;border:1px solid var(--line)}
+.unv-phone{--bz:9px;--r:42px;position:relative;width:100%;max-width:236px;padding:var(--bz);border-radius:var(--r);background:linear-gradient(145deg,#3a3a3d 0%,#18181a 38%,#0d0d0e 62%,#2c2c2f 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2.5px #0a0a0b,0 0 0 1px #8d8d92,0 0 0 2px #3c3c40,0 30px 46px -24px rgba(26,26,26,.5),0 8px 16px -10px rgba(26,26,26,.3)}
+.unv-phone::before,.unv-phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#5a5a5f,#2a2a2d)}
+.unv-phone::before{left:-4px;top:17%;height:30%;background:linear-gradient(180deg,#45454a 0 9%,transparent 9% 23%,#45454a 23% 58%,transparent 58% 69%,#45454a 69% 100%);border-radius:2px 0 0 2px}
+.unv-phone::after{right:-4px;top:27%;height:14%;background:#45454a;border-radius:0 2px 2px 0}
+.unv-screen{position:relative;aspect-ratio:540/1170;border-radius:calc(var(--r) - var(--bz));overflow:hidden;background:#000;isolation:isolate}
+.unv-screen video{display:block;width:100%;height:100%;object-fit:cover}
+.unv-island{position:absolute;top:1.1%;left:50%;translate:-50% 0;width:31%;height:3.3%;border-radius:999px;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+@media (max-width:760px){.unv-step{grid-template-columns:1fr;gap:20px}.unv-step.flip .unv-media{order:0}.unv-phone{--bz:8px;--r:38px;max-width:214px}}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-small);min-width:560px}
 th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -1011,8 +1067,119 @@ td.k{font-weight:600}
   </dialog>
 
   <section class="wrap skills-sec" id="skills" aria-label="Skills">
-    <div class="skcard"><div class="skmap" role="img" aria-label="Hard skills above the line: tools (Figma, FigJam, Claude Code, AI prototyping), methods (design and UX research, field visits, usability testing) and craft (interaction, toolkit and behavioural design). Soft skills below the line: storytelling, curiosity, asking better questions and teamwork."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/><g data-r="1"><g class="mark" transform="translate(594,263)"><circle class="pulse" r="11"/><circle class="ring" r="11"/><circle class="dot" r="4.5"/></g></g></svg><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab side" data-r="4" style="left:4.00%;top:84.85%">Soft skills</div><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab it" data-r="3" style="left:50.00%;top:15.15%">Figma &amp; FigJam</div><div class="lab it" data-r="3" style="left:21.30%;top:36.36%">Claude Code</div><div class="lab it" data-r="3" style="left:78.70%;top:36.36%">AI prototyping</div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Methods</b></div><div class="lab it" data-r="2" style="left:50.00%;top:30.30%">design &amp; UX research</div><div class="lab it" data-r="2" style="left:28.40%;top:48.18%">field visits</div><div class="lab it" data-r="2" style="left:71.60%;top:48.18%">usability testing</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab it" data-r="1" style="left:50.00%;top:52.73%">interaction design</div><div class="lab it" data-r="1" style="left:50.00%;top:56.67%">toolkit &amp; behavioural design</div><div class="lab ttl" data-r="4" style="left:50.00%;top:72.42%"><b>Mindset</b></div><div class="lab it" data-r="4" style="left:50.00%;top:76.97%">storytelling</div><div class="lab it" data-r="4" style="left:50.00%;top:80.91%">curiosity</div><div class="lab it" data-r="4" style="left:50.00%;top:84.85%">asking better questions</div><div class="lab it" data-r="4" style="left:50.00%;top:88.79%">teamwork</div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma &amp; FigJam, Claude Code, AI prototyping</p><p><b>Methods</b> Design &amp; UX research, field visits, usability testing</p><p><b>Craft</b> Interaction design, toolkit &amp; behavioural design</p></div><div><span class="side">Soft skills</span><p><b>Mindset</b> Storytelling, curiosity, asking better questions, teamwork</p></div></div></div>
+    <div class="skcard"><div class="skmap" role="group" aria-label="Hard skills above the line: tools (Figma, Claude Code, Google AI Studio, Adobe Illustrator), strategy (product strategy, user research, service design, system logic, framework design) and craft (end-to-end product design, interaction design, design systems, branding). Soft skills below the line: collaboration, curiosity, storytelling and leadership. Each tool and soft skill opens a photo."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/></svg><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Strategy</b></div><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab ttl" data-r="4" style="left:50.00%;top:78.00%"><b>Soft skills</b></div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma, Claude Code, Google AI Studio, Adobe Illustrator</p><p><b>Strategy</b> Product strategy, user research, service design, system logic, framework design</p><p><b>Craft</b> End-to-end product design, interaction design, design systems, branding</p></div><div><span class="side">Soft skills</span><p>Collaboration, curiosity, storytelling, leadership</p></div></div></div>
   </section>
+  <script>
+  /* ============================================================
+     SKILLS MAP: EDIT HERE.
+     TOOLS sit on the big outer half-circle, SOFT_SKILLS on the lower
+     half-circle, each in the order you list them (left to right).
+     name:    the label next to the logo or dot
+     logo:    (tools only) the small icon, in img/tools/
+     image:   the proof photo that pops up. Drop the file into
+              img/skills/ with exactly this name (or change the name here).
+              Until the file is there, the pop-up shows an empty frame.
+     caption: the one line in the white strip under the photo
+     ============================================================ */
+  const TOOLS = [
+    { name: "Figma",             logo: "img/tools/figma.png",             image: "img/skills/figma.jpg",             caption: "✎ one line about this photo" },
+    { name: "Claude Code",       logo: "img/tools/claude-code.png",       image: "img/skills/claude-code.jpg",       caption: "✎ one line about this photo" },
+    { name: "Google AI Studio",  logo: "img/tools/google-ai-studio.png",  image: "img/skills/google-ai-studio.jpg",  caption: "✎ one line about this photo" },
+    { name: "Adobe Illustrator", logo: "img/tools/adobe-illustrator.png", image: "img/skills/adobe-illustrator.jpg", caption: "✎ one line about this photo" },
+  ];
+  const SOFT_SKILLS = [
+    { name: "Collaboration", image: "img/skills/collaboration.jpg", caption: "✎ one line about this photo" },
+    { name: "Curiosity",     image: "img/skills/curiosity.jpg",     caption: "✎ one line about this photo" },
+    { name: "Storytelling",  image: "img/skills/storytelling.jpg",  caption: "✎ one line about this photo" },
+    { name: "Leadership",    image: "img/skills/leadership.jpg",    caption: "✎ one line about this photo" },
+  ];
+  // Skills on the middle ring (Strategy) and the inner circle (Craft). Names only, no pop-up.
+  const STRATEGY = ["Product strategy", "User research", "Service design", "System logic", "Framework design"];
+  const CRAFT    = ["End-to-end product design", "Interaction design", "Design systems", "Branding"];
+  /* ===== end of text to edit ===== */
+  (function(){
+    const map = document.querySelector('#skills .skmap'); if (!map) return;
+    // place items evenly on a half-circle around the centre (500,440) of the drawing
+    function place(list, r, up, ring){
+      const n = list.length;
+      list.forEach((s, i) => {
+        const a = Math.PI * (1 - (i + 1) / (n + 1));
+        const x = 500 + r * Math.cos(a), y = 440 + (up ? -1 : 1) * r * Math.sin(a);
+        const deg = a * 180 / Math.PI;
+        const side = deg > 125 ? 'lft' : deg < 55 ? 'rgt' : (up ? 'up' : 'btm');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sk-pt' + (s.logo ? ' logo' : ''); b.dataset.r = ring;
+        b.style.left = (x / 10).toFixed(2) + '%'; b.style.top = (y / 6.6).toFixed(2) + '%';
+        b.innerHTML = (s.logo ? '<span class="sk-pt-logo" aria-hidden="true"><img alt=""></span>' : '<span class="sk-pt-dot" aria-hidden="true"></span>')
+          + '<span class="sk-pt-lab ' + side + '"></span>';
+        if (s.logo) b.querySelector('img').src = s.logo;
+        b.querySelector('.sk-pt-lab').textContent = s.name;
+        hookPola(b, s);
+        map.appendChild(b);
+      });
+    }
+    // plain dots with names for the Strategy ring and the Craft circle
+    function mark(list, r, ring, sides){
+      const n = list.length;
+      list.forEach((name, i) => {
+        const a = Math.PI * (1 - (i + 1) / (n + 1));
+        const x = 500 + r * Math.cos(a), y = 440 - r * Math.sin(a);
+        const m = document.createElement('span');
+        m.className = 'sk-mk'; m.dataset.r = ring;
+        m.style.left = (x / 10).toFixed(2) + '%'; m.style.top = (y / 6.6).toFixed(2) + '%';
+        m.innerHTML = '<span class="sk-mk-dot" aria-hidden="true"></span><span class="sk-mk-lab ' + sides[i] + '"></span>';
+        m.querySelector('.sk-mk-lab').textContent = name;
+        map.appendChild(m);
+      });
+    }
+
+    // Polaroid that floats next to the hovered dot or logo
+    const card = document.createElement('figure');
+    card.className = 'pola'; card.hidden = true; card.setAttribute('aria-hidden', 'true');
+    card.innerHTML = '<div class="pola-img"><img alt=""><span class="hand">photo coming soon</span></div>'
+      + '<figcaption><span class="pola-k"></span><span class="pola-t"></span></figcaption>';
+    document.body.appendChild(card);
+    const img = card.querySelector('img'), box = card.querySelector('.pola-img');
+    img.addEventListener('load', () => box.classList.add('has'));
+    img.addEventListener('error', () => box.classList.remove('has'));
+    let cur = null;
+    function showPola(s, el){
+      if (cur !== el){
+        box.classList.remove('has'); img.removeAttribute('src');
+        if (s.image) img.src = s.image;
+        card.querySelector('.pola-k').textContent = s.name;
+        const t = card.querySelector('.pola-t'); t.textContent = s.caption.replace(/^✎\s*/, '');
+        t.classList.toggle('tbd', /^✎/.test(s.caption));
+      }
+      cur = el; card.hidden = false;
+      const r = el.getBoundingClientRect(), w = card.offsetWidth, h = card.offsetHeight, gap = 14, vw = innerWidth, vh = innerHeight;
+      let left = r.right + gap;
+      if (left + w > vw - 8) left = r.left - gap - w;
+      if (left < 8) left = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), vw - w - 8);
+      let top = r.top + r.height / 2 - h / 2;
+      top = Math.min(Math.max(8, top), vh - h - 8);
+      card.style.left = left + 'px'; card.style.top = top + 'px';
+      requestAnimationFrame(() => card.classList.add('on'));
+    }
+    function hidePola(){ cur = null; card.classList.remove('on'); card.hidden = true; }
+    const touch = matchMedia('(hover: none)');
+    function hookPola(b, s){
+      b.addEventListener('mouseenter', () => { if (!touch.matches) showPola(s, b); });
+      b.addEventListener('mouseleave', () => { if (!touch.matches) hidePola(); });
+      b.addEventListener('focus', () => showPola(s, b));
+      b.addEventListener('blur', hidePola);
+      b.addEventListener('click', e => { e.stopPropagation(); if (cur === b && touch.matches) hidePola(); else showPola(s, b); });
+    }
+    document.addEventListener('click', () => { if (cur) hidePola(); });
+    addEventListener('scroll', () => { if (cur) hidePola(); }, {passive: true});
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') hidePola(); });
+
+    place(TOOLS, 400, true, '3');
+    place(SOFT_SKILLS, 200, false, '4');
+    mark(STRATEGY, 300, '2', ['lft', 'lft', 'up', 'rgt', 'rgt']);
+    mark(CRAFT, 200, '1', ['lft', 'lft', 'rgt', 'rgt']);
+  })();
+  </script>
 
   <section class="wrap" id="work">
     <div class="proj-list">
@@ -1299,13 +1466,62 @@ td.k{font-weight:600}
 
       <div class="cs-sec" id="u-final" data-toc="Final design">
         <span class="lbl">Final design</span>
-        <h2>Three features, three problems.</h2>
-        <div class="feat">
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: constant CCTV checks</span></div>
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: calls during breaks</span></div>
-          <div class="card"><div class="ph"><span class="hand">screen</span></div><h3><span class="tbd">Feature name</span></h3><p><span class="tbd">one line on what it does</span></p><span class="fchip" style="align-self:start;margin:0">Answers: registers and bill books</span></div>
-          <div class="card"><div class="ph"><span class="hand">IA, only if it shows how the two apps split work</span></div><h3>How the two apps split responsibility</h3><p><span class="tbd">optional</span></p></div>
-        </div>
+        <p>Unplug is an operations and people management app that serves as a dual interface enabling retail store owners to step away from their business without losing control by bringing clarity, accountability and operational ownership to their employees thereby building a self-sustaining retail system.</p>
+        <div class="unv"><span class="sub">Owner app</span><div class="unv-list" data-app="owner"></div></div>
+        <div class="unv"><span class="sub">Employee app</span><div class="unv-list" data-app="employee"></div></div>
+        <script>
+        /* ============================================================
+           UNPLUG FINAL DESIGN: EDIT THE TEXT FOR EACH CLIP HERE.
+           One entry per clip, in the order they appear on the page.
+           app:      "owner" or "employee" (which group it sits in)
+           name:     the small label next to the number
+           headline: the bold line
+           text:     the 1-2 lines under it
+           video:    the clip's file name in /video (no extension)
+           ============================================================ */
+        const UNPLUG_FEATURES = [
+          { app: "owner", name: "Home and calendar", video: "un-owner-home-calendar",
+            headline: "One glance at the shop, and a way to plan time off.",
+            text: "Staff questions, who's on break and today's date sit on the home screen. From the calendar, the owner blocks the days they'll be away." },
+          { app: "owner", name: "Tasks", video: "un-owner-tasks",
+            headline: "See what's done without calling the shop.",
+            text: "The owner's own tasks sit apart from the staff's. An overdue task gets a reminder to that employee in one tap." },
+          { app: "owner", name: "New task", video: "un-owner-new-task",
+            headline: "Hand off a task before stepping away.",
+            text: "Name it, set a time and choose who owns it. It lands on that employee's list with their name on it." },
+          { app: "owner", name: "Employees", video: "un-owner-employees",
+            headline: "Every employee's track record in one list.",
+            text: "A streak shows how many tasks each person has finished, so the owner knows who can take on more." },
+          { app: "employee", name: "Home", video: "un-emp-home",
+            headline: "Staff start their shift from a home screen widget.",
+            text: "The break timer and today's tasks are up front. Ticking a task off tells the owner it's done, without a call." },
+          { app: "employee", name: "Messages", video: "un-emp-messages",
+            headline: "Questions get answered without ringing the owner.",
+            text: "Staff ask about the owner's instructions, like where new stock goes. If it can't answer, it connects them to the owner." },
+          { app: "employee", name: "Calendar", video: "un-emp-calendar",
+            headline: "What's overdue, what's due and what's next.",
+            text: "Staff see their tasks by date, so the day runs without the owner walking them through it." },
+        ];
+        /* ===== end of text to edit ===== */
+        (function(){
+          let i = 0;
+          UNPLUG_FEATURES.forEach(f => {
+            const list = document.querySelector('#u-final .unv-list[data-app="' + f.app + '"]'); if (!list) return;
+            const n = String(++i).padStart(2, '0');
+            const step = document.createElement('div'); step.className = 'unv-step' + (i % 2 === 0 ? ' flip' : '');
+            step.innerHTML = '<div class="unv-text"><p class="unv-k"><span class="num"></span><span class="nm"></span></p><h3></h3><p class="unv-p"></p></div>'
+              + '<div class="unv-media"><div class="unv-phone"><div class="unv-screen"><video muted loop playsinline preload="none" width="540" height="1170"></video><span class="unv-island" aria-hidden="true"></span></div></div></div>';
+            step.querySelector('.num').textContent = n;
+            step.querySelector('.nm').textContent = f.name;
+            step.querySelector('h3').textContent = f.headline;
+            step.querySelector('.unv-p').textContent = f.text;
+            const v = step.querySelector('video');
+            v.src = 'video/' + f.video + '.mp4'; v.poster = 'video/' + f.video + '.webp';
+            v.setAttribute('aria-label', 'Screen recording: ' + f.name);
+            list.appendChild(step);
+          });
+        })();
+        </script>
       </div>
 
       <div class="cs-sec" id="u-measure" data-toc="Success">
@@ -1981,6 +2197,17 @@ route();
   render(0);
   new IntersectionObserver(es=>es.forEach(e=>{inView=e.isIntersecting;sync()}),{threshold:.3}).observe(fig);
   document.addEventListener('visibilitychange',sync);
+})();
+
+// Unplug final design: play each screen recording only while it is on screen
+(function(){
+  const vs=[...document.querySelectorAll('.unv video')]; if(!vs.length) return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){vs.forEach(v=>{v.controls=true;v.preload='metadata'});return}
+  const seen=new Set();
+  const sync=v=>{if(seen.has(v)&&!document.hidden){const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true})}else v.pause()};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{e.isIntersecting?seen.add(e.target):seen.delete(e.target);sync(e.target)}),{threshold:.25});
+  vs.forEach(v=>io.observe(v));
+  document.addEventListener('visibilitychange',()=>vs.forEach(sync));
 })();
 
 // key line: show the selection menu when the question scrolls into view
