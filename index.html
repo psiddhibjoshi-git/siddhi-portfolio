@@ -1047,7 +1047,7 @@ td.k{font-weight:600}
       img.alt = s.name + ': proof photo';
       if (s.image) img.src = s.image;
       wrap.querySelector('.pola-k').textContent = s.name;
-      const t = wrap.querySelector('.pola-t'); t.textContent = s.caption;
+      const t = wrap.querySelector('.pola-t'); t.textContent = s.caption.replace(/^✎\s*/, '');
       t.classList.toggle('tbd', /^✎/.test(s.caption));
       wrap.hidden = false; document.documentElement.classList.add('pola-open');
       requestAnimationFrame(() => wrap.classList.add('on')); x.focus();
