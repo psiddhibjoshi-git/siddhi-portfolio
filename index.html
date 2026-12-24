@@ -545,9 +545,14 @@ details.d-open{margin-top:6px}
 .unv-text h3{font-size:var(--fs-h3);line-height:1.35;max-width:26ch;text-wrap:pretty}
 .unv-text .unv-p{font-size:var(--fs-body);color:var(--muted);max-width:44ch;text-wrap:pretty}
 .unv-media{display:grid;place-items:center;padding:clamp(28px,5vw,56px) 24px;border-radius:20px;background:#F5F5F4;border:1px solid var(--line)}
-.unv-phone{width:100%;max-width:230px;aspect-ratio:540/1170;padding:6px;border-radius:30px;background:var(--ink);box-shadow:0 18px 34px -20px rgba(26,26,26,.45),0 1px 0 var(--line)}
-.unv-phone video{display:block;width:100%;height:100%;object-fit:cover;border-radius:24px;background:var(--bg-sunken)}
-@media (max-width:760px){.unv-step{grid-template-columns:1fr;gap:20px}.unv-step.flip .unv-media{order:0}.unv-phone{max-width:210px;border-radius:26px;padding:5px}.unv-phone video{border-radius:21px}}
+.unv-phone{--bz:9px;--r:42px;position:relative;width:100%;max-width:236px;padding:var(--bz);border-radius:var(--r);background:linear-gradient(145deg,#3a3a3d 0%,#18181a 38%,#0d0d0e 62%,#2c2c2f 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 2.5px #0a0a0b,0 0 0 1px #8d8d92,0 0 0 2px #3c3c40,0 30px 46px -24px rgba(26,26,26,.5),0 8px 16px -10px rgba(26,26,26,.3)}
+.unv-phone::before,.unv-phone::after{content:"";position:absolute;width:3px;border-radius:2px;background:linear-gradient(90deg,#5a5a5f,#2a2a2d)}
+.unv-phone::before{left:-4px;top:17%;height:30%;background:linear-gradient(180deg,#45454a 0 9%,transparent 9% 23%,#45454a 23% 58%,transparent 58% 69%,#45454a 69% 100%);border-radius:2px 0 0 2px}
+.unv-phone::after{right:-4px;top:27%;height:14%;background:#45454a;border-radius:0 2px 2px 0}
+.unv-screen{position:relative;aspect-ratio:540/1170;border-radius:calc(var(--r) - var(--bz));overflow:hidden;background:#000;isolation:isolate}
+.unv-screen video{display:block;width:100%;height:100%;object-fit:cover}
+.unv-island{position:absolute;top:1.1%;left:50%;translate:-50% 0;width:31%;height:3.3%;border-radius:999px;background:#050505;box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+@media (max-width:760px){.unv-step{grid-template-columns:1fr;gap:20px}.unv-step.flip .unv-media{order:0}.unv-phone{--bz:8px;--r:38px;max-width:214px}}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--paper)}
 table{border-collapse:collapse;width:100%;font-size:var(--fs-small);min-width:560px}
 th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
@@ -1268,7 +1273,7 @@ td.k{font-weight:600}
             const n = String(++i).padStart(2, '0');
             const step = document.createElement('div'); step.className = 'unv-step' + (i % 2 === 0 ? ' flip' : '');
             step.innerHTML = '<div class="unv-text"><p class="unv-k"><span class="num"></span><span class="nm"></span></p><h3></h3><p class="unv-p"></p></div>'
-              + '<div class="unv-media"><div class="unv-phone"><video muted loop playsinline preload="none" width="540" height="1170"></video></div></div>';
+              + '<div class="unv-media"><div class="unv-phone"><div class="unv-screen"><video muted loop playsinline preload="none" width="540" height="1170"></video><span class="unv-island" aria-hidden="true"></span></div></div></div>';
             step.querySelector('.num').textContent = n;
             step.querySelector('.nm').textContent = f.name;
             step.querySelector('h3').textContent = f.headline;
