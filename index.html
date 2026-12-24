@@ -358,6 +358,41 @@ html.bf-cursor-on, html.bf-cursor-on *{cursor:none!important}
   .sk-list p b{display:block;font-family:var(--f-display);font-weight:600;color:var(--text)}
 }
 @media (prefers-reduced-motion:reduce){.skmap [data-r]{opacity:1;transform:none;transition:none}.skmap .pulse{animation:none;opacity:0}}
+/* soft-skill dots and their Polaroid pop-up */
+.sk-pt{position:absolute;width:30px;height:30px;padding:0;border:0;background:none;border-radius:50%;cursor:pointer;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
+.sk-pt-dot{width:21px;height:21px;border-radius:50%;border:4px solid var(--orange);background:radial-gradient(circle,var(--orange) 0 3.6px,var(--bg-sunken) 4.2px);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sk-pt::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid var(--orange);animation:skPulse 2.2s ease-out infinite;pointer-events:none}
+.sk-pt-lab{position:absolute;white-space:nowrap;font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);color:var(--text);transition:color .2s}
+.sk-pt-lab.lft{right:calc(100% + 6px);top:50%;translate:0 -50%}
+.sk-pt-lab.rgt{left:calc(100% + 6px);top:50%;translate:0 -50%}
+.sk-pt-lab.btm{top:calc(100% + 2px);left:50%;translate:-50% 0}
+.sk-pt.logo{width:46px;height:46px}
+.sk-pt.logo::after{inset:2px}
+.sk-pt-logo{width:42px;height:42px;border-radius:50%;background:var(--bg);border:1.5px solid var(--orange);display:grid;place-items:center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.sk-pt-logo img{width:26px;height:26px;object-fit:contain}
+.sk-pt-lab.top{bottom:calc(100% + 4px);left:50%;translate:-50% 0}
+.sk-pt.logo .sk-pt-lab.lft{right:calc(100% + 8px)}.sk-pt.logo .sk-pt-lab.rgt{left:calc(100% + 8px)}
+.sk-pt:hover .sk-pt-logo,.sk-pt:focus-visible .sk-pt-logo{transform:scale(1.15)}
+.sk-pt:hover .sk-pt-dot,.sk-pt:focus-visible .sk-pt-dot{transform:scale(1.25)}
+.sk-pt:hover .sk-pt-lab,.sk-pt:focus-visible .sk-pt-lab{color:var(--orange-text)}
+.sk-pt:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+html.pola-open{overflow:hidden}
+.pola-wrap{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:24px;opacity:0;transition:opacity .2s}
+.pola-wrap.on{opacity:1}
+.pola-back{position:absolute;inset:0;background:rgba(26,26,26,.45)}
+.pola{position:relative;margin:0;width:min(340px,86vw);background:#fff;padding:14px 14px 0;border-radius:3px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.12);transform:rotate(-2deg) scale(.94);transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+.pola-wrap.on .pola{transform:rotate(-2deg) scale(1)}
+.pola-img{position:relative;aspect-ratio:4/5;background:repeating-linear-gradient(135deg,var(--hatch) 0 10px,transparent 10px 20px),#E9E7E2;display:grid;place-items:center;overflow:hidden}
+.pola-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.pola-img.has img{opacity:1}
+.pola-img.has .hand{display:none}
+.pola figcaption{display:grid;gap:4px;min-height:84px;padding:14px 6px 18px;align-content:center}
+.pola-k{font-family:var(--f-display);font-weight:500;font-size:var(--fs-small);color:var(--orange-text)}
+.pola-t{font-size:var(--fs-body);color:var(--text);line-height:1.4}
+.pola-x{position:absolute;top:-14px;right:-14px;width:36px;height:36px;border-radius:50%;border:0;background:var(--text);color:#fff;font-size:22px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.pola-x:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+@media (max-width:720px){.sk-pt.logo{width:32px;height:32px}.sk-pt-logo{width:30px;height:30px}.sk-pt-logo img{width:18px;height:18px}.sk-pt{width:24px;height:24px}.sk-pt-dot{width:15px;height:15px;border-width:3px;background:radial-gradient(circle,var(--orange) 0 2.6px,var(--bg-sunken) 3.1px)}.sk-pt-lab{font-size:var(--fs-mini);white-space:normal;width:max-content;max-width:76px;text-align:center;line-height:1.2}.sk-pt-lab.lft,.sk-pt-lab.rgt,.sk-pt.logo .sk-pt-lab.lft,.sk-pt.logo .sk-pt-lab.rgt{right:auto;left:50%;top:calc(100% + 2px);translate:-50% 0}}
+@media (prefers-reduced-motion:reduce){.sk-pt::after{animation:none;opacity:0}.pola,.pola-wrap.on .pola{transform:rotate(-2deg)}}
 /* ---------- skills ---------- */
 .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .skill{padding:24px;border-radius:18px;background:var(--paper);border:1px solid var(--line);display:flex;flex-direction:column;gap:12px;transition:transform .3s,border-color .3s}
@@ -941,8 +976,92 @@ td.k{font-weight:600}
   </dialog>
 
   <section class="wrap skills-sec" id="skills" aria-label="Skills">
-    <div class="skcard"><div class="skmap" role="img" aria-label="Hard skills above the line: tools (Figma, FigJam, Claude Code, AI prototyping), methods (design and UX research, field visits, usability testing) and craft (interaction, toolkit and behavioural design). Soft skills below the line: storytelling, curiosity, asking better questions and teamwork."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/><g data-r="1"><g class="mark" transform="translate(594,263)"><circle class="pulse" r="11"/><circle class="ring" r="11"/><circle class="dot" r="4.5"/></g></g></svg><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab side" data-r="4" style="left:4.00%;top:84.85%">Soft skills</div><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab it" data-r="3" style="left:50.00%;top:15.15%">Figma &amp; FigJam</div><div class="lab it" data-r="3" style="left:21.30%;top:36.36%">Claude Code</div><div class="lab it" data-r="3" style="left:78.70%;top:36.36%">AI prototyping</div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Methods</b></div><div class="lab it" data-r="2" style="left:50.00%;top:30.30%">design &amp; UX research</div><div class="lab it" data-r="2" style="left:28.40%;top:48.18%">field visits</div><div class="lab it" data-r="2" style="left:71.60%;top:48.18%">usability testing</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab it" data-r="1" style="left:50.00%;top:52.73%">interaction design</div><div class="lab it" data-r="1" style="left:50.00%;top:56.67%">toolkit &amp; behavioural design</div><div class="lab ttl" data-r="4" style="left:50.00%;top:72.42%"><b>Mindset</b></div><div class="lab it" data-r="4" style="left:50.00%;top:76.97%">storytelling</div><div class="lab it" data-r="4" style="left:50.00%;top:80.91%">curiosity</div><div class="lab it" data-r="4" style="left:50.00%;top:84.85%">asking better questions</div><div class="lab it" data-r="4" style="left:50.00%;top:88.79%">teamwork</div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma &amp; FigJam, Claude Code, AI prototyping</p><p><b>Methods</b> Design &amp; UX research, field visits, usability testing</p><p><b>Craft</b> Interaction design, toolkit &amp; behavioural design</p></div><div><span class="side">Soft skills</span><p><b>Mindset</b> Storytelling, curiosity, asking better questions, teamwork</p></div></div></div>
+    <div class="skcard"><div class="skmap" role="group" aria-label="Hard skills above the line: tools (Figma, Claude Code, Google AI Studio, Adobe Illustrator), methods (design and UX research, field visits, usability testing) and craft (interaction, toolkit and behavioural design). Soft skills below the line: collaboration, curiosity, storytelling and leadership. Each tool and soft skill opens a photo."><svg viewBox="0 0 1000 660" aria-hidden="true"><path class="under" data-r="4" d="M300,440 A200,200 0 0 0 700,440 Z"/><path class="arc" data-r="3" d="M100,440 A400,400 0 0 1 900,440"/><path class="arc" data-r="2" d="M200,440 A300,300 0 0 1 800,440"/><circle class="core" data-r="1" cx="500" cy="440" r="200"/><path class="hz" d="M20,440 H980"/><g data-r="1"><g class="mark" transform="translate(594,263)"><circle class="pulse" r="11"/><circle class="ring" r="11"/><circle class="dot" r="4.5"/></g></g></svg><div class="lab side" data-r="0" style="left:4.00%;top:22.73%">Hard skills</div><div class="lab side" data-r="4" style="left:4.00%;top:84.85%">Soft skills</div><div class="lab ttl" data-r="3" style="left:50.00%;top:10.91%"><b>Tools</b></div><div class="lab ttl" data-r="2" style="left:50.00%;top:26.06%"><b>Methods</b></div><div class="lab it" data-r="2" style="left:50.00%;top:30.30%">design &amp; UX research</div><div class="lab it" data-r="2" style="left:28.40%;top:48.18%">field visits</div><div class="lab it" data-r="2" style="left:71.60%;top:48.18%">usability testing</div><div class="lab ttl" data-r="1" style="left:50.00%;top:48.18%"><b>Craft</b></div><div class="lab it" data-r="1" style="left:50.00%;top:52.73%">interaction design</div><div class="lab it" data-r="1" style="left:50.00%;top:56.67%">toolkit &amp; behavioural design</div><div class="lab ttl" data-r="4" style="left:50.00%;top:78.00%"><b>Mindset</b></div></div><div class="sk-list"><div><span class="side">Hard skills</span><p><b>Tools</b> Figma, Claude Code, Google AI Studio, Adobe Illustrator</p><p><b>Methods</b> Design &amp; UX research, field visits, usability testing</p><p><b>Craft</b> Interaction design, toolkit &amp; behavioural design</p></div><div><span class="side">Soft skills</span><p><b>Mindset</b> Collaboration, curiosity, storytelling, leadership</p></div></div></div>
   </section>
+  <script>
+  /* ============================================================
+     SKILLS MAP: EDIT HERE.
+     TOOLS sit on the big outer half-circle, SOFT_SKILLS on the lower
+     half-circle, each in the order you list them (left to right).
+     name:    the label next to the logo or dot
+     logo:    (tools only) the small icon, in img/tools/
+     image:   the proof photo that pops up. Drop the file into
+              img/skills/ with exactly this name (or change the name here).
+              Until the file is there, the pop-up shows an empty frame.
+     caption: the one line in the white strip under the photo
+     ============================================================ */
+  const TOOLS = [
+    { name: "Figma",             logo: "img/tools/figma.png",             image: "img/skills/figma.jpg",             caption: "✎ one line about this photo" },
+    { name: "Claude Code",       logo: "img/tools/claude-code.png",       image: "img/skills/claude-code.jpg",       caption: "✎ one line about this photo" },
+    { name: "Google AI Studio",  logo: "img/tools/google-ai-studio.png",  image: "img/skills/google-ai-studio.jpg",  caption: "✎ one line about this photo" },
+    { name: "Adobe Illustrator", logo: "img/tools/adobe-illustrator.png", image: "img/skills/adobe-illustrator.jpg", caption: "✎ one line about this photo" },
+  ];
+  const SOFT_SKILLS = [
+    { name: "Collaboration", image: "img/skills/collaboration.jpg", caption: "✎ one line about this photo" },
+    { name: "Curiosity",     image: "img/skills/curiosity.jpg",     caption: "✎ one line about this photo" },
+    { name: "Storytelling",  image: "img/skills/storytelling.jpg",  caption: "✎ one line about this photo" },
+    { name: "Leadership",    image: "img/skills/leadership.jpg",    caption: "✎ one line about this photo" },
+  ];
+  /* ===== end of text to edit ===== */
+  (function(){
+    const map = document.querySelector('#skills .skmap'); if (!map) return;
+    // place items evenly on a half-circle around the centre (500,440) of the drawing
+    function place(list, r, up, ring){
+      const n = list.length;
+      list.forEach((s, i) => {
+        const a = Math.PI * (1 - (i + 1) / (n + 1));
+        const x = 500 + r * Math.cos(a), y = 440 + (up ? -1 : 1) * r * Math.sin(a);
+        const deg = a * 180 / Math.PI;
+        const side = deg > 125 ? 'lft' : deg < 55 ? 'rgt' : (up ? 'top' : 'btm');
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'sk-pt' + (s.logo ? ' logo' : ''); b.dataset.r = ring;
+        b.style.left = (x / 10).toFixed(2) + '%'; b.style.top = (y / 6.6).toFixed(2) + '%';
+        b.setAttribute('aria-haspopup', 'dialog');
+        b.innerHTML = (s.logo ? '<span class="sk-pt-logo" aria-hidden="true"><img alt=""></span>' : '<span class="sk-pt-dot" aria-hidden="true"></span>')
+          + '<span class="sk-pt-lab ' + side + '"></span>';
+        if (s.logo) b.querySelector('img').src = s.logo;
+        b.querySelector('.sk-pt-lab').textContent = s.name;
+        b.addEventListener('click', () => openPola(s, b));
+        map.appendChild(b);
+      });
+    }
+    place(TOOLS, 400, true, '3');
+    place(SOFT_SKILLS, 200, false, '4');
+
+    // Polaroid pop-up, kept outside the skills card so nothing clips it
+    const wrap = document.createElement('div');
+    wrap.className = 'pola-wrap'; wrap.hidden = true;
+    wrap.innerHTML = '<div class="pola-back"></div><figure class="pola" role="dialog" aria-modal="true" aria-labelledby="polaName">'
+      + '<button type="button" class="pola-x" aria-label="Close">&times;</button>'
+      + '<div class="pola-img"><img alt=""><span class="hand">photo coming soon</span></div>'
+      + '<figcaption><span class="pola-k" id="polaName"></span><span class="pola-t"></span></figcaption></figure>';
+    document.body.appendChild(wrap);
+    const img = wrap.querySelector('img'), box = wrap.querySelector('.pola-img'), x = wrap.querySelector('.pola-x');
+    img.addEventListener('load', () => box.classList.add('has'));
+    img.addEventListener('error', () => box.classList.remove('has'));
+    let back = null;
+    function openPola(s, from){
+      back = from;
+      box.classList.remove('has'); img.removeAttribute('src');
+      img.alt = s.name + ': proof photo';
+      if (s.image) img.src = s.image;
+      wrap.querySelector('.pola-k').textContent = s.name;
+      const t = wrap.querySelector('.pola-t'); t.textContent = s.caption;
+      t.classList.toggle('tbd', /^✎/.test(s.caption));
+      wrap.hidden = false; document.documentElement.classList.add('pola-open');
+      requestAnimationFrame(() => wrap.classList.add('on')); x.focus();
+    }
+    function closePola(){
+      if (wrap.hidden) return;
+      wrap.classList.remove('on'); document.documentElement.classList.remove('pola-open');
+      setTimeout(() => { wrap.hidden = true; }, 200);
+      if (back) back.focus();
+    }
+    x.addEventListener('click', closePola);
+    wrap.querySelector('.pola-back').addEventListener('click', closePola);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closePola(); });
+  })();
+  </script>
 
   <section class="wrap" id="work">
     <div class="proj-list">
